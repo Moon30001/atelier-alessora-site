@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Alessora</title>
+<meta name="description" content="Atelier Alessora is a Montreal product studio building honest software for life's uncertain moments: HireReady, Souper Gigi and Stocklandyard.">
+<meta property="og:title" content="Atelier Alessora">
+<meta property="og:description" content="From unknown to your own. A product studio in Montreal, Québec.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1B2A47">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 560'%3E%3Cpath fill='%23C9A15A' fill-rule='evenodd' d='M255,0 L345,0 L600,560 L470,560 C362,317 238,317 130,560 L0,560 Z M300,156.7 L375.3,322 Q300,232 224.7,322 Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@1,500&family=Montserrat:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,650&family=Nunito+Sans:wght@400;600;700&family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* VOICE everyday-professional: a credible studio site, calm, precise, quietly confident
+   IDEA the studio's own workbench: each product shown as the real thing it is, on a clean bench
+   PICTURE realistic product mockups (Chrome panel, phone screens) plus the gold A drawing its path on a navy panel
+   COLOUR white and warm paper grounds, navy ink and navy panels, gold kept to marks and one accent line
+   TYPE Montserrat for everything; EB Garamond italic only for the tagline
+   LAYOUT laptop: hero text left, navy brand panel right; alternating product bands; phone: stack, visual after title */
+:root{color-scheme:light dark;--navy:#1B2A47;--navy2:#142039;--gold:#C9A15A;--cream:#ECE7DC;
+--bg:light-dark(#F6F1E7,#111a2e);--alt:light-dark(#efe8da,#152038);--card:light-dark(#fffdf8,#18233b);--ink:light-dark(#18213a,#ECE7DC);--soft:light-dark(#5b6275,#a9b0c2);--line:light-dark(#e3dccd,#26324f);
+--pri:#C9A15A;--onpri:#1B2A47;--put:light-dark(#1B2A47,#8a97b5);
+--hr:#3a7fc4;--gg:#cf5a37;--sy:#2c8657;--good:light-dark(#2a7149,#6fd39b);--warn:light-dark(#9a5b0c,#f0b35a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Montserrat,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.band.tight{padding-block:clamp(36px,5vw,64px)}
+.alt{background:var(--alt)}
+.wrap{max-width:1160px;margin-inline:auto}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .45em;font-weight:600}
+h1{font-size:clamp(36px,5vw,56px)}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:20px}
+h4{font-size:16px;margin:20px 0 8px;font-weight:600}
+p{margin:0 0 1em;max-width:64ch}
+.ser{font-family:"EB Garamond",Georgia,serif;font-style:italic;font-weight:500}
+.lead{font-size:18px;color:var(--soft)}
+.muted{color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:600 15px Montserrat,sans-serif;text-decoration:none;border:1.5px solid var(--pri);background:var(--pri);color:var(--onpri);cursor:pointer;transition:filter .15s}
+.btn.ghost{background:transparent;color:inherit;border-color:var(--gold)}
+.btn.ghost:hover{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.btn.sm{min-height:44px;padding:0 16px;font-size:14px}
+.btn:hover{filter:brightness(1.08)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,label:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--card)}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c,var(--gold))}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+/* header */
+header{position:sticky;top:0;z-index:30;background:var(--navy);color:var(--cream);border-bottom:1px solid #2b3a5c}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:calc(1160px + 10vw);margin:auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:.1em;font-size:14px}
+.brand svg{width:28px;height:26px}
+nav{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;font-weight:500;color:#cfd5e2}
+nav a:hover{color:#fff}nav a[aria-current]{color:var(--gold)}
+nav a[aria-current]{box-shadow:inset 0 -2px 0 var(--gold);border-radius:0}
+#lang{margin-left:8px;min-height:40px;min-width:48px;border-radius:999px;border:1.5px solid #4a5a80;background:transparent;color:var(--cream);font:600 13px Montserrat,sans-serif;cursor:pointer}
+#lang:hover{border-color:var(--gold);color:var(--gold)}
+[data-view]{display:none}
+[data-view].on{display:block}
+/* hero: the brand lockup under a sky of unknowns */
+.hero{background:var(--navy);color:var(--cream);position:relative;overflow:hidden;text-align:center;padding-block:clamp(40px,6vw,84px) clamp(56px,7vw,100px)}
+.sky{position:absolute;inset:0;width:100%;height:100%}
+.sky circle{animation:tw 4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.12}}
+.hero .wrap{position:relative}
+.mark{width:min(280px,54vw);height:auto;display:block;margin:0 auto 26px;overflow:visible;animation:float 7s 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.word{margin:0;font-weight:500}
+.word small{display:block;font-size:clamp(15px,1.8vw,20px);letter-spacing:.42em;color:var(--gold);font-weight:600;margin-bottom:8px;padding-left:.42em;animation:up .8s 1.6s both}
+.word .lts{display:block;font-size:clamp(42px,8vw,96px);letter-spacing:.06em;line-height:1}
+.word .lt{display:inline-block;animation:up .7s calc(1.9s + var(--i) * 70ms) both}
+.tag{font-size:clamp(22px,2.6vw,30px);color:var(--gold);margin:18px auto 14px;animation:up .8s 2.6s both}
+.hero .sub{margin:0 auto 28px;color:#c3cada;font-size:17px;animation:up .8s 2.8s both}
+.hero .btns{justify-content:center;animation:up .8s 3s both}
+.hero .facts{justify-content:center;border-top-color:#2b3a5c;color:#aab3c7;max-width:760px;margin-inline:auto;animation:up .8s 3.2s both}
+.hero .facts b{color:var(--cream)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+#slit{stroke-dasharray:655;stroke-dashoffset:655;animation:draw 2.4s .4s cubic-bezier(.6,.1,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#slit{animation:none;stroke-dashoffset:0}.mark,.sky circle,.word small,.word .lt,.tag,.hero .sub,.hero .btns,.hero .facts{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+.navyband{background:var(--navy);color:var(--cream)}
+.navyband .lead,.navyband .back{color:#c3cada}
+.navyband .back:hover{color:#fff}
+.navyband h1{color:var(--cream)}
+.navyband .pill{background:rgba(255,255,255,.06);border-color:#3a4a6e;color:#d6dbe6}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.facts b{color:var(--ink);font-weight:600}
+/* product tiles */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.tile{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;transition:border-color .15s,transform .15s}
+.tile:hover{border-color:color-mix(in srgb,var(--c) 60%,var(--line));transform:translateY(-2px)}
+.tile .stage{background:color-mix(in srgb,var(--c) 9%,var(--alt));padding:22px 18px 0;display:flex;justify-content:center;align-items:flex-end;height:230px;overflow:hidden}
+.tile .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tile p{color:var(--soft);margin:0}
+.tile .go{margin-top:auto;padding-top:8px;font-weight:600;font-size:15px}
+/* principles */
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:28px}
+.cols3 .k{font-size:14px;font-weight:600;color:var(--gold);margin-bottom:6px}
+.cols3 p{color:var(--soft);margin:0}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.ticks{list-style:none;padding:0;margin:0 0 24px}
+.ticks li{padding:8px 0 8px 30px;position:relative;border-bottom:1px solid var(--line)}
+.ticks li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:7px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+.ctaband{background:var(--navy);color:var(--cream);border-radius:24px;padding:clamp(28px,5vw,56px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.ctaband h2{margin:0}
+.ctaband p{color:#c3cada;margin:6px 0 0}
+.ctaband .btn{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.ctaband .btn.ghost{background:transparent;color:var(--cream);border-color:#4a5a80}
+/* mockups */
+.mk-br{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:14px 14px 0 0;box-shadow:0 18px 40px -24px rgba(20,27,46,.35);overflow:hidden;font-size:12px;line-height:1.4;color:var(--ink)}
+.mk-top{display:flex;align-items:center;gap:6px;padding:9px 12px;background:var(--alt);border-bottom:1px solid var(--line)}
+.mk-top i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.mk-top span{margin-left:10px;flex:1;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:3px 10px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.mk-job{padding:14px;border-right:1px solid var(--line)}
+.mk-job b{font-size:14px;display:block}
+.mk-job small{color:var(--soft);display:block;margin-bottom:10px}
+.sk{height:7px;border-radius:4px;background:var(--line);margin:7px 0}
+.mk-pan{padding:12px;background:color-mix(in srgb,var(--hr) 5%,var(--card))}
+.mk-h{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:13px;margin-bottom:10px}
+.mk-h em{font-style:normal;font-weight:600;font-size:11px;color:var(--soft)}
+.mk-sc{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mk-ring{width:52px;height:52px;border-radius:50%;background:conic-gradient(var(--hr) 0 78%,var(--line) 0);display:grid;place-items:center;flex:none}
+.mk-ring span{width:40px;height:40px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:700;font-size:13px}
+.mk-chips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 10px}
+.mk-chips span{border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:11px;background:var(--card)}
+.mk-chips .ok{background:color-mix(in srgb,var(--sy) 15%,var(--card));border-color:transparent}
+.mk-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.mk-tabs span{font-size:10.5px;padding:3px 7px;border-radius:6px;border:1px solid var(--line)}
+.mk-tabs .on{border-color:var(--hr);color:var(--hr);font-weight:600}
+.mk-btn{display:block;text-align:center;background:var(--hr);color:#fff;border-radius:8px;padding:7px;font-weight:600;font-size:12px}
+.mk-ok{margin-top:8px;font-size:11px;color:var(--good);font-weight:600}
+.phone{width:206px;flex:none;background:var(--card);border:7px solid #10182b;border-bottom:0;border-radius:30px 30px 0 0;padding:12px 12px 0;font-size:11px;line-height:1.35;color:var(--ink);box-shadow:0 18px 40px -24px rgba(20,27,46,.45)}
+.phone.big{width:250px;border-width:8px;font-size:12px}
+.ph-bar{display:flex;justify-content:space-between;font-weight:600;font-size:10px;margin-bottom:10px;color:var(--soft)}
+.ph-t{font-weight:700;font-size:1.25em;margin-bottom:8px;line-height:1.2}
+.bub{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.bub span{border:1px solid var(--line);border-radius:999px;padding:3px 8px}
+.bub .on{border-color:var(--gg);background:color-mix(in srgb,var(--gg) 14%,var(--card))}
+.dl{display:grid;gap:6px;padding-bottom:12px}
+.dl div{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px}
+.dl i{width:28px;height:28px;border-radius:7px;flex:none;background:var(--c2)}
+.dl b{display:block;font-size:1.05em}
+.dl small{color:var(--soft)}
+.ls-k{font-size:.9em;color:var(--sy);font-weight:700;margin-bottom:2px}
+.ls-num{font-size:1.9em;font-weight:700;line-height:1.1;margin:6px 0 2px}
+.ls-bar{height:5px;border-radius:3px;background:var(--line);margin:10px 0}
+.ls-bar i{display:block;height:100%;width:38%;border-radius:3px;background:var(--sy)}
+.ls-btn{display:block;text-align:center;background:var(--sy);color:#fff;border-radius:9px;padding:7px;font-weight:600;margin-bottom:12px}
+/* about */
+.two-col{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,28px)}
+.panel h3{margin-top:0}
+.creds{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px;padding:0;list-style:none}
+.creds li{border:1px solid var(--line);border-radius:8px;padding:5px 12px;font-size:14px;background:var(--alt)}
+.tl{list-style:none;margin:20px 0 0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 22px 24px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.tl b{display:block;font-size:14px;color:var(--soft);font-weight:600}
+.namebox{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:8px 0 20px}
+/* product rows */
+.prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(36px,5vw,64px);border-top:1px solid var(--line)}
+.prow:first-child{border-top:0;padding-top:0}
+.prow .stage{background:color-mix(in srgb,var(--c) 9%,var(--alt));border-radius:20px;padding:28px 20px 0;display:flex;justify-content:center;align-items:flex-end;min-height:330px;overflow:hidden}
+/* product page */
+.phero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:end}
+.phero .stage{background:color-mix(in srgb,var(--c) 22%,#22325a);border-radius:20px 20px 0 0;padding:28px 20px 0;display:flex;justify-content:center;align-items:flex-end;min-height:300px;overflow:hidden}
+.back{color:var(--soft);font-size:15px;text-decoration:none;display:inline-block;margin-bottom:18px}
+.back:hover{color:var(--ink)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:start}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);position:relative;overflow:hidden}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.dtop h3{margin:0}
+.tries{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--ink)}
+label,.lab{display:block;font-weight:600;font-size:15px;margin:16px 0 8px}
+textarea,input[type=url]{width:100%;font:16px/1.5 Montserrat,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px}
+textarea{min-height:140px;resize:vertical}
+.step{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;background:var(--alt)}
+.step .lab{margin-top:0}
+.drop{border:1.5px dashed color-mix(in srgb,var(--c) 45%,var(--line));border-radius:12px;padding:18px;text-align:center;background:var(--card)}
+.drop.over{background:color-mix(in srgb,var(--c) 8%,var(--card))}
+.drop p{margin:0 auto 10px;color:var(--soft);font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
+.or{color:var(--soft);font-size:14px}
+.status{font-size:14px;margin:10px 0 0;color:var(--good);font-weight:600}
+.status:empty{display:none}
+.status.err{color:var(--warn)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button,.moods button,.seg button{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Montserrat,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true],.moods button[aria-pressed=true],.seg button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card));font-weight:600}
+.lnk{display:flex;gap:8px;flex-wrap:wrap}
+.lnk input{flex:1 1 240px}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+.c-btn{background:var(--c);border-color:var(--c);color:#fff}
+.run{margin-top:18px}
+.out{margin-top:22px}
+.score{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.ring{width:116px;height:116px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.chips span{font-size:14px;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+.chips.ok span{background:color-mix(in srgb,var(--sy) 14%,transparent);border-color:transparent}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.checks li:last-child{border-bottom:0}
+.checks b{flex:none;width:20px;text-align:center}
+.checks .y b{color:var(--good)}
+.checks .n b{color:var(--warn)}
+.moods{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{flex:1 1 130px}
+.dishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dish{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--alt)}
+.dish b{display:block;font-size:16px}
+.dish small{color:var(--soft);display:block;margin:4px 0 8px}
+.dish a{font-size:14px;font-weight:600;color:light-dark(#a8452a,#ff9b7d)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+input[type=range]{width:100%;accent-color:var(--c);height:32px}
+.rv{display:flex;justify-content:space-between;font-weight:600}
+.fig{position:relative;min-height:250px;margin-top:10px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px Montserrat,sans-serif;fill:var(--soft)}
+.big{font-size:clamp(30px,4vw,42px);font-weight:700;line-height:1;white-space:nowrap}
+.lock{position:absolute;inset:0;background:color-mix(in srgb,var(--card) 96%,transparent);display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;gap:10px}
+.demo.done .lock{display:flex}
+.lock p{color:var(--soft)}
+.side ul{padding-left:20px;margin:0 0 16px;color:var(--soft)}
+.side li{margin-bottom:6px}
+/* Souper Gigi replica: the real app's warm dark palette */
+.gg-app{--gbg:#241a1f;--gcard:#31232b;--gink:#f6ebdd;--gsoft:#b39a92;--gor:#f2a65a;--gl:#43323b;color-scheme:dark;background:radial-gradient(90% 45% at 50% 0,#43312a,var(--gbg) 75%);color:var(--gink);font:15px/1.5 "Nunito Sans",system-ui,sans-serif;border-radius:16px;min-height:600px;padding:32px 16px 28px;text-align:center;position:relative;overflow:hidden;margin-top:12px}
+.gg-app h2{font-family:Fraunces,Georgia,serif;font-weight:650;font-size:clamp(26px,4vw,40px);line-height:1.1;color:var(--gink);margin:0 0 8px;letter-spacing:-.01em}
+.gg-eye{font-size:12px;letter-spacing:.14em;color:var(--gor);font-weight:700;text-transform:uppercase;margin-bottom:10px}
+.gg-sub{color:var(--gsoft);max-width:38ch;margin:0 auto 18px}
+.gg-main{background:var(--gor);color:#2b1b10;border:0;border-radius:999px;min-height:50px;padding:0 28px;font:700 16px "Nunito Sans",sans-serif;cursor:pointer;width:min(360px,100%)}
+.gg-main[disabled]{opacity:.45;cursor:not-allowed}
+.gg-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(360px,100%);margin:12px auto 0}
+.gg-opt{min-height:54px;border:1px solid var(--gl);background:transparent;color:var(--gink);border-radius:18px;font:600 14.5px "Nunito Sans",sans-serif;cursor:pointer;padding:6px 10px}
+.gg-opt:hover{border-color:var(--gor)}
+.gg-modes{display:flex;gap:8px;justify-content:center;margin:0 0 16px}
+.gg-modes span{font-size:13px;font-weight:700;border-radius:999px;padding:5px 14px;color:var(--gsoft)}
+.gg-modes .on{background:rgba(242,166,90,.14);color:var(--gor);box-shadow:inset 0 0 0 1px rgba(242,166,90,.5)}
+.gg-moods{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:460px;margin:0 auto}
+.gg-mood{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px 4px 6px;border-radius:999px;border:1px solid var(--gl);background:var(--gcard);color:var(--gink);font:700 14px "Nunito Sans",sans-serif;cursor:pointer;transition:transform .12s}
+.gg-mood:hover{transform:translateY(-1px)}
+.gg-mood img,.gg-ic{width:30px;height:30px;image-rendering:pixelated;flex:none}
+.gg-mood[aria-pressed=true]{border-color:var(--gor);background:rgba(242,166,90,.18)}
+.gg-quip{display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--gcard);border:1px solid var(--gl);border-radius:12px;padding:10px 12px;max-width:400px;margin:16px auto;font-size:14px}
+.gg-quip img{width:34px;height:34px;object-fit:cover;object-position:top;flex:none;border-radius:6px}
+.gg-hint{color:var(--gsoft);font-style:italic;font-size:13px;margin:16px 0}
+.gg-intro{display:flex;flex-direction:column;justify-content:flex-end;min-height:540px}
+.gg-intro img{width:min(260px,70%);margin:0 auto -6px;image-rendering:pixelated;position:relative}
+.gg-dlg{border:1.5px solid var(--gor);border-radius:14px;background:#1d1519;text-align:left;padding:14px 16px;position:relative}
+.gg-dlg b{color:var(--gor);display:block;font-size:14px}
+.gg-dlg p{margin:4px 0 6px;max-width:none}
+.gg-dlg button{float:right;background:none;border:0;color:var(--gor);font:700 14px "Nunito Sans";cursor:pointer;min-height:44px;padding:0 4px}
+.gg-ph{margin:auto auto 22px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.gg-ph span{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#fffaf2,#efe2cf);color:#2b1b10;font:650 56px Fraunces,Georgia,serif;box-shadow:0 0 0 9px rgba(246,235,221,.07),0 24px 60px rgba(0,0,0,.5)}
+.gg-ph small{color:var(--gor);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.gg-load{padding-top:90px}
+.gg-load img{width:min(300px,90%);border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.gg-load .bar{width:min(300px,90%);height:3px;background:var(--gl);margin:10px auto;border-radius:2px;overflow:hidden}
+.gg-load .bar i{display:block;height:100%;background:var(--gor);animation:ggbar 2.2s linear forwards;width:0}
+@keyframes ggbar{to{width:100%}}
+.gg-plate{width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffaf2,#efe2cf);color:#2b1b10;display:grid;place-items:center;margin:10px auto 22px;font:650 23px/1.15 Fraunces,Georgia,serif;padding:20px;box-shadow:0 0 0 9px rgba(246,235,221,.07),0 24px 60px rgba(0,0,0,.55)}
+.gg-tl{font:650 19px/1.3 Fraunces,Georgia,serif;max-width:30ch;margin:0 auto 10px}
+.gg-desc{color:var(--gsoft);max-width:44ch;margin:0 auto 16px}
+.gg-dish{border:1px solid var(--gl);border-radius:12px;padding:12px 14px;text-align:left;margin:8px auto;max-width:420px}
+.gg-dish a{display:inline-block;background:var(--gor);color:#2b1b10;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;text-decoration:none;margin:8px 6px 0 0}
+.gg-alt{color:var(--gsoft);margin:16px 0}
+.gg-alt b{color:var(--gink)}
+.gg-links{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin-top:8px}
+.gg-link{background:none;border:0;color:var(--gsoft);text-decoration:underline;font:600 14px "Nunito Sans",sans-serif;cursor:pointer;min-height:44px}
+.gg-link.or{color:var(--gor)}
+.gg-toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:var(--gcard);border:1px solid var(--gor);border-radius:999px;padding:8px 16px;font-size:13px;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.gg-foot{color:#7d6a68;font-size:12px;margin-top:26px}
+.gg-in{animation:ggin .35s ease both}
+@keyframes ggin{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.gg-in,.gg-load .bar i{animation:none}.gg-load .bar i{width:100%}}
+/* Stocklandyard replica: the real app's field-notes palette */
+.sy-app{--sbg:#f4f6f1;--sink:#12241a;--sg:#0b6b45;--ssoft:#5b6e62;--sline:#dfe5dc;--sgold:#c4902c;--smint:#e3efe6;color-scheme:light;background:var(--sbg);color:var(--sink);font:15px/1.6 Archivo,system-ui,sans-serif;border-radius:16px;padding:24px 16px 0;margin-top:12px;position:relative;overflow:hidden}
+.sy-col{max-width:470px;margin:0 auto}
+.sy-mono{font:500 11.5px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sg)}
+.sy-app h2{font:800 clamp(24px,3.4vw,28px)/1.12 Archivo,sans-serif;color:var(--sink);margin:4px 0 6px;letter-spacing:-.01em}
+.sy-app h3{font:800 21px/1.2 Archivo,sans-serif;margin:4px 0 2px;color:var(--sink)}
+.sy-p{font-size:14px;color:var(--ssoft);margin:0 0 12px}
+.sy-pills{display:flex;gap:8px;flex-wrap:wrap}
+.sy-pills button,.sy-chips button{border-radius:999px;border:1px solid var(--sline);background:#fff;color:var(--sink);font:13px Archivo,sans-serif;min-height:40px;padding:0 16px;cursor:pointer}
+.sy-pills button[aria-pressed=true],.sy-chips button[aria-pressed=true]{background:var(--sg);color:#fff;border-color:var(--sg)}
+.sy-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.sy-card{background:#fff;border:1px solid var(--sline);border-radius:16px;padding:18px;margin-top:14px}
+.sy-card p{max-width:none}
+.sy-head{display:flex;justify-content:space-between;align-items:baseline}
+.sy-head span:last-child{font:500 12px "IBM Plex Mono",monospace;color:var(--ssoft)}
+.sy-pipe{width:100%;height:auto;display:block;margin-top:6px}
+.sy-pipe circle{cursor:pointer}
+.sy-pipe text{font:600 11px "IBM Plex Mono",monospace;pointer-events:none}
+.sy-step{color:var(--sgold)}
+.sy-sub{font-size:13px;color:var(--ssoft);margin-bottom:12px}
+.sy-check{background:var(--smint);border-radius:8px;padding:10px 12px;font-size:13.5px;margin:14px 0}
+.sy-check b{font:500 11.5px "IBM Plex Mono",monospace;letter-spacing:.08em}
+.sy-btns{display:flex;gap:8px;flex-wrap:wrap}
+.sy-btn{background:var(--sg);color:#fff;border:1.5px solid var(--sg);border-radius:10px;font:600 13.5px Archivo,sans-serif;min-height:44px;padding:0 16px;cursor:pointer}
+.sy-btn.o{background:#fff;color:var(--sg)}
+.sy-btn.g{background:#fff;color:var(--ssoft);border-color:var(--sline)}
+.sy-btn.w{width:100%;margin-top:14px}
+.sy-btn[disabled]{opacity:.55;cursor:progress}
+.sy-note{font-size:13px;color:var(--ssoft);margin:10px 0 0}
+.sy-lab{display:block;font:500 11.5px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ssoft);margin:14px 0 6px}
+.sy-in{width:100%;border:1px solid var(--sline);border-radius:10px;min-height:46px;padding:0 12px;font:15px Archivo,sans-serif;background:#fff;color:var(--sink)}
+.sy-in:focus-visible{outline:2px solid var(--sg);outline-offset:1px}
+.sy-out h4{font:800 16px Archivo,sans-serif;margin:18px 0 6px}
+.sy-out ul{padding-left:18px;margin:0}
+.sy-out li{margin-bottom:6px;font-size:14.5px}
+.sy-out .alloc{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.sy-gl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:4px 14px;font-size:14px}
+.sy-gl dt{font:600 13px "IBM Plex Mono",monospace;color:var(--sg);padding:8px 0;border-top:1px solid var(--sline)}
+.sy-gl dd{margin:0;padding:8px 0;border-top:1px solid var(--sline)}
+.sy-dots{display:flex;gap:5px;justify-content:center;margin-top:10px}
+.sy-dots i{width:6px;height:6px;border-radius:50%;background:var(--sg);animation:sydot 1s infinite alternate}
+.sy-dots i:nth-child(2){animation-delay:.2s}.sy-dots i:nth-child(3){animation-delay:.4s}
+@keyframes sydot{to{opacity:.25}}
+.sy-dark{background:#0c4a32;color:#fff;border:0}
+.sy-dark h3{color:#fff}
+.sy-dark .sy-mono{color:#e3b45c}
+.sy-dark p{color:#cfe1d6}
+.sy-fine{font:500 10.5px/1.6 "IBM Plex Mono",monospace;color:var(--ssoft);letter-spacing:.04em;text-transform:uppercase;margin:18px 0 0}
+.sy-tabs{position:sticky;bottom:0;display:flex;background:#fff;border-top:1px solid var(--sline);margin:18px -16px 0;padding:6px;gap:4px}
+.sy-tabs button{flex:1;font:12.5px "IBM Plex Mono",monospace;background:none;border:0;border-radius:8px;min-height:44px;color:var(--ssoft);cursor:pointer;padding:0 2px}
+.sy-tabs button[aria-current]{background:var(--smint);color:var(--sink)}
+.ph-gg{background:#241a1f;border-color:#10182b;color:#f6ebdd;text-align:center;font-family:"Nunito Sans",sans-serif}
+.ph-gg .ph-t{font-family:Fraunces,Georgia,serif;font-weight:650}
+.ph-gg .ph-bar{color:#b39a92}
+.ph-gg .bub{justify-content:center}
+.ph-gg .bub span{display:inline-flex;align-items:center;gap:4px;background:#31232b;border-color:#43323b;font-weight:700;padding:2px 8px 2px 3px}
+.ph-gg .bub span.on{border-color:#f2a65a;background:rgba(242,166,90,.18)}
+.ph-gg .bub img{width:18px;height:18px;image-rendering:pixelated}
+.ph-gg .ggb{display:block;background:#f2a65a;color:#2b1b10;border-radius:999px;padding:7px;font-weight:700;margin:10px 0 14px}
+.ph-sy{background:#f4f6f1;color:#12241a;font-family:Archivo,sans-serif}
+.ph-sy .ph-t{font-weight:800}
+
+/* ---------- professional polish layer ---------- */
+html{scroll-behavior:smooth}
+::selection{background:#C9A15A;color:#1B2A47}
+header{transition:box-shadow .3s,background .3s}
+header.scrolled{background:color-mix(in srgb,var(--navy) 90%,transparent);backdrop-filter:blur(12px);box-shadow:0 10px 30px -18px rgba(0,0,0,.6)}
+nav a{position:relative}
+nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+nav a:hover::after,nav a[aria-current]::after{transform:scaleX(1)}
+nav a[aria-current]{box-shadow:none}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:light-dark(#9a7838,var(--gold));margin-bottom:14px}
+.eyebrow::before{content:"";width:28px;height:1.5px;background:currentColor}
+.navyband .eyebrow,.hero .eyebrow{color:var(--gold)}
+.aur{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+.aur.a1{width:520px;height:520px;left:-140px;top:-120px;background:radial-gradient(circle,#2e4a86,transparent 65%)}
+.aur.a2{width:600px;height:600px;right:-180px;bottom:-260px;background:radial-gradient(circle,rgba(201,161,90,.45),transparent 65%);animation-duration:22s}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.12)}}
+.sky{transition:transform .6s ease-out}
+.cue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:22px;height:36px;border:1.5px solid #5d6d92;border-radius:12px;display:block}
+.cue::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--gold);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{60%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+.marq{background:var(--navy2);color:#aab3c7;padding:18px 0;overflow:hidden;border-top:1px solid #243250;border-bottom:1px solid #243250;display:flex;align-items:center;gap:28px}
+.marq .lab{flex:none;padding-left:max(5vw,16px);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0}
+.marq .track{display:flex;gap:56px;white-space:nowrap;animation:marq 32s linear infinite;font-size:18px;font-weight:500;color:#dfe3ec;letter-spacing:.02em}
+.marq .vp{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq .track{width:max-content}.marq .track span{flex:none}.marq .track span::after{content:"\2726";color:var(--gold);margin-left:56px;font-size:12px;vertical-align:middle}
+.marq:hover .track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:end}
+.intro h2{font-size:clamp(30px,4.2vw,52px);margin:0}
+.intro h2 em{font-family:"EB Garamond",Georgia,serif;font-weight:500;color:light-dark(#9a7838,var(--gold))}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:26px 20px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font-size:clamp(36px,4.6vw,56px);font-weight:600;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+.stats b i{font-style:normal;color:var(--gold)}
+.stats>div>span{font-size:14px;color:var(--soft)}
+.tile{position:relative;isolation:isolate;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--c) 14%,transparent),transparent 60%);opacity:0;transition:opacity .3s}
+.tile:hover::before{opacity:1}
+.tile:hover{transform:translateY(-6px);box-shadow:0 28px 50px -30px rgba(20,27,46,.45)}
+.tile .stage{transition:transform .5s}
+.tile:hover .stage>*{transform:translateY(-4px);transition:transform .5s}
+.tile .go{display:inline-flex;gap:6px;align-items:center}
+.tile .go span{transition:transform .25s}
+.tile:hover .go span{transform:translateX(5px)}
+.princ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:36px}
+.princ>div{border-top:2px solid var(--gold);padding-top:22px}
+.princ .k{font:500 44px/1 "EB Garamond",Georgia,serif;font-style:italic;color:var(--gold);margin-bottom:12px}
+.princ p{color:#c3cada;margin:0}
+.navyband h2,.navyband h3{color:var(--cream)}
+.quoteb{text-align:center;max-width:900px;margin:0 auto}
+.quoteb q{display:block;font:500 italic clamp(28px,3.6vw,46px)/1.25 "EB Garamond",Georgia,serif;quotes:"\201C" "\201D";color:var(--ink);text-wrap:balance}
+.quoteb q::before{content:open-quote;color:var(--gold)}.quoteb q::after{content:close-quote;color:var(--gold)}
+.quoteb cite{display:block;margin-top:22px;font-style:normal;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px;position:relative;counter-reset:st}
+.steps::before{content:"";position:absolute;left:24px;right:24px;top:24px;height:1.5px;background:linear-gradient(90deg,var(--gold),color-mix(in srgb,var(--gold) 20%,transparent))}
+.steps>div{position:relative}
+.steps .n{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1.5px solid var(--gold);color:light-dark(#9a7838,var(--gold));font-weight:700;margin-bottom:18px;position:relative}
+.steps h3{font-size:18px}
+.steps p{color:var(--soft);font-size:15px;margin:0}
+.faq{max-width:860px;margin:28px auto 0}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-size:18px;font-weight:600;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:400;font-size:20px;color:light-dark(#9a7838,var(--gold));transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg);border-color:var(--gold)}
+.faq details p{color:var(--soft);margin:0 0 22px;max-width:70ch;animation:up .4s both}
+.ctaband{position:relative;overflow:hidden;isolation:isolate}
+.ctaband::before{content:"";position:absolute;width:480px;height:480px;right:-120px;top:-200px;z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(201,161,90,.35),transparent 65%);animation:drift 14s ease-in-out infinite alternate}
+[data-view].on{animation:vin .5s ease both}
+@keyframes vin{from{opacity:0;transform:translateY(10px)}}
+#top{position:fixed;right:18px;bottom:18px;z-index:40;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:var(--navy);color:var(--gold);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:.3s}
+#top.show{opacity:1;pointer-events:auto;transform:none}
+.btn{transition:filter .15s,transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px -14px rgba(201,161,90,.8)}
+@media (max-width:900px){.intro{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-left:0;padding-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}.princ,.steps{grid-template-columns:minmax(0,1fr)}.steps::before{left:23px;right:auto;top:24px;bottom:24px;width:1.5px;height:auto;background:linear-gradient(180deg,var(--gold),transparent)}.steps>div{padding-left:68px}.steps .n{position:absolute;left:0;top:-6px}}
+@media (max-width:560px){.bar{padding:8px 12px;gap:6px}nav{flex-wrap:nowrap;gap:0}nav a{padding:8px 5px;font-size:13px}#lang{margin-left:2px;min-width:40px;min-height:36px;font-size:12px}.brand svg{width:24px;height:22px}.cue{display:none}.marq{flex-direction:column;align-items:flex-start;gap:10px}.marq .vp{width:100%}.marq .track{font-size:16px}nav a::after{left:7px;right:7px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.aur,.cue::after,.ctaband::before,[data-view].on{animation:none}.marq .track{animation:none;flex-wrap:wrap;white-space:normal;gap:10px 28px}.marq .track span:nth-child(n+6){display:none}.sky{transition:none}}
+
+/* ---------- hover delights ---------- */
+.tile .stage{position:relative}
+.tile:hover .stage>*{transform:translateY(-4px)}
+.tile:hover .stage>*:not(.slide){transform:translateY(-14px) scale(1.03)}
+.tile .stage>*:not(.slide){transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tile .slide{position:absolute;left:0;right:0;bottom:0;z-index:2;background:var(--navy);color:var(--gold);font-weight:600;font-size:14px;letter-spacing:.02em;padding:13px;text-align:center;transform:translateY(101%);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.tile:hover .slide,.tile:focus-visible .slide{transform:none}
+.cglow{position:absolute;left:0;top:0;width:130px;height:130px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(201,161,90,.22),rgba(201,161,90,.06) 45%,transparent 70%);transform:translate(var(--gx,50vw),var(--gy,40%)) translate(-50%,-50%);opacity:0;transition:opacity .5s}
+.hero:hover .cglow{opacity:1}
+.mark{animation-name:float2;transition:transform .4s ease-out}
+@keyframes float2{50%{translate:0 -8px}}
+.lts.ready .lt{animation:none}
+.lts.ready:hover{color:transparent;background:linear-gradient(105deg,#ECE7DC 0 38%,#d9b56e 45%,#f6dc9c 50%,#d9b56e 55%,#ECE7DC 62% 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;animation:sheen 2.2s ease-in-out both}
+.lts.ready:hover .lt{color:transparent}
+.lts{cursor:default}
+@keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes wave{35%{transform:translateY(-16px);color:var(--gold)}70%{transform:translateY(2px)}}
+@media (prefers-reduced-motion:reduce){.lts.ready:hover{animation:none;color:inherit;background:none}.lts.ready:hover .lt{color:inherit}.lts.ready:hover .lt{animation:none}.btn::after{display:none}.tile .stage>*:not(.slide){transition:none}}
+.say{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 0;max-width:none;font-size:14px;letter-spacing:.08em;color:#aab3c7;animation:up .8s 2.4s both}
+.sayb{width:36px;height:36px;border-radius:50%;border:1.5px solid #4a5a80;background:transparent;color:var(--gold);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,transform .2s}
+.sayb:hover{border-color:var(--gold);transform:scale(1.06)}
+.sayb.on{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(201,161,90,.18)}}
+.saynote{display:block;margin-top:10px;font-size:15px;color:var(--soft)}
+.saynote b{color:var(--ink);letter-spacing:.04em}
+@media (prefers-reduced-motion:reduce){.say{animation:none}.sayb.on{animation:none}}
+#tiles{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;margin-inline:auto}
+@media (max-width:900px){#tiles{grid-template-columns:minmax(0,1fr)}}
+.hr-mini{margin:14px 0 0}.hr-mini a{color:var(--gold);font-weight:600;text-decoration:none;font-size:15px}.hr-mini a:hover{text-decoration:underline}
+.pain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.pain>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .25s,box-shadow .25s}
+.pain>div:hover{transform:translateY(-4px);box-shadow:0 24px 44px -30px rgba(20,27,46,.45)}
+.pain-q{display:block;font:500 italic 19px/1.35 "EB Garamond",Georgia,serif;color:var(--soft);margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.pain p{color:var(--soft);margin:0}
+.ba-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.ba{display:grid;gap:10px}
+.ba-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.ba-card p{margin:6px 0 0;font-size:17px}
+.ba-card.on{border-color:var(--gold);box-shadow:0 18px 40px -28px rgba(201,161,90,.8)}
+.ba-tag{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.ba-card.on .ba-tag{color:light-dark(#9a7838,var(--gold))}
+.ba-arrow{text-align:center;color:var(--gold);font-size:22px}
+.dcol{display:grid;gap:24px;align-content:start}
+.verdict{display:flex;gap:14px;align-items:flex-start;border-radius:14px;padding:16px 18px;border:1.5px solid}
+.verdict b{display:block;font-size:18px}
+.verdict .ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:20px;color:#fff}
+.v-ok{border-color:#2a7149;background:color-mix(in srgb,#2a7149 8%,var(--card))}.v-ok .ic{background:#2a7149}
+.v-warn{border-color:#c48a1c;background:color-mix(in srgb,#c48a1c 9%,var(--card))}.v-warn .ic{background:#c48a1c}
+.v-bad{border-color:#b3412a;background:color-mix(in srgb,#b3412a 8%,var(--card))}.v-bad .ic{background:#b3412a}
+@media (max-width:900px){.pain,.ba-wrap{grid-template-columns:minmax(0,1fr)}}
+/* contact & legal */
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.cgrid .panel p{margin:0;color:var(--soft)}
+.cgrid .panel a,.cgrid .panel .v{font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.legal{max-width:760px}
+.legal h3{margin-top:32px}
+.legal p,.legal li{color:var(--soft)}
+.legal ul{padding-left:20px}
+/* footer */
+footer{background:var(--navy2);color:#b9c1d3;padding:52px max(5vw,16px) 28px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:28px;max-width:1160px;margin:0 auto}
+footer .brand{color:var(--cream)}
+footer h4{color:var(--cream);margin:0 0 12px;font-size:14px}
+footer a{display:block;text-decoration:none;padding:4px 0;color:#b9c1d3;font-size:15px}
+footer a:hover{color:var(--gold)}
+.copy{max-width:1160px;margin:36px auto 0;border-top:1px solid #2b3a5c;padding-top:18px;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){.hero,.feature,.two-col,.prow,.phero,.pgrid{grid-template-columns:minmax(0,1fr)}.grid3,.cols3,.cgrid{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1/-1}.phero .stage{border-radius:20px}}
+@media (max-width:560px){.two,.dishes{grid-template-columns:minmax(0,1fr)}nav a{padding:8px 7px;font-size:14px}.brand span{display:none}.mk-body{grid-template-columns:minmax(0,1fr)}.mk-job{display:none}.fgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <path id="aShape" d="M255,0 L345,0 L600,560 L470,560 C362,317 238,317 130,560 L0,560 Z M300,156.7 L375.3,322 Q300,232 224.7,322 Z" fill-rule="evenodd"/>
+  <path id="aPath" d="M103,620 L130,560 C238,317 362,317 470,560 L497,620"/>
+  <clipPath id="aClip"><use href="#aShape"/></clipPath>
+  <symbol id="logo" viewBox="0 0 600 560"><use href="#aShape" fill="#C9A15A"/><g clip-path="url(#aClip)" fill="none" stroke-linejoin="round"><use href="#aPath" stroke="var(--cut,#1B2A47)" stroke-width="86"/><use href="#aPath" stroke="#C9A15A" stroke-width="56"/></g></symbol>
+ </defs>
+</svg>
+
+<header>
+ <div class="bar">
+  <a class="brand" href="#home" aria-label="Atelier Alessora" style="--cut:var(--navy)"><svg viewBox="0 0 600 560"><use href="#logo"/></svg><span>ATELIER ALESSORA</span></a>
+  <nav aria-label="Main">
+   <a href="#home" data-t="nHome">Home</a><a href="#about" data-t="nAbout">About</a><a href="#products" data-t="nProd">Products</a><a href="#contact" data-t="nContact">Contact</a>
+   <button id="lang" type="button">FR</button>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section data-view="home">
+ <div class="hero band">
+  <div class="aur a1"></div><div class="aur a2"></div>
+  <svg class="sky" id="sky" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="wrap">
+   <svg class="mark" viewBox="-20 -20 640 600" role="img" aria-label="Atelier Alessora">
+    <defs><radialGradient id="glow" cx="50%" cy="78%" r="45%"><stop offset="0" stop-color="#C9A15A" stop-opacity=".2"/><stop offset="1" stop-color="#C9A15A" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="300" cy="470" rx="300" ry="190" fill="url(#glow)"/>
+    <use href="#aShape" fill="#C9A15A"/>
+    <g clip-path="url(#aClip)" fill="none" stroke-linejoin="round"><use id="slit" href="#aPath" stroke="#1B2A47" stroke-width="86"/><use href="#aPath" stroke="#C9A15A" stroke-width="56"/></g>
+   </svg>
+   <h1 class="word" aria-label="Atelier Alessora"><small aria-hidden="true">ATELIER</small><span class="lts" aria-hidden="true"><span class="lt" style="--i:0">A</span><span class="lt" style="--i:1">L</span><span class="lt" style="--i:2">E</span><span class="lt" style="--i:3">S</span><span class="lt" style="--i:4">S</span><span class="lt" style="--i:5">O</span><span class="lt" style="--i:6">R</span><span class="lt" style="--i:7">A</span></span></h1>
+   <p class="tag ser" data-t="tag">From unknown to your own.</p>
+   <div class="btns"><a class="btn" href="#products" data-t="hCta1">Explore our products</a><a class="btn ghost" href="#about" data-t="hCta2">About the studio</a></div>
+  </div>
+ </div>
+ <div class="band" id="studio">
+  <div class="wrap">
+   <div class="intro">
+    <div><div class="eyebrow" data-t="ebStudio">The studio</div><h2 data-t="inH">Small studio. <em>Serious craft.</em> Tools that respect the person using them.</h2></div>
+    <p class="lead" style="margin:0" data-t="hLead">Atelier Alessora is a product studio in Montreal. Our tools help job seekers put their best resume forward and help people understand investing, and every release is held to the highest quality standards.</p>
+   </div>
+   <div class="stats">
+    <div><b><span>2026</span></b><span data-t="st1">founded in Montréal, Québec</span></div>
+    <div><b><span data-count="2">2</span></b><span data-t="st2">products under one roof</span></div>
+    <div><b><span data-count="2">2</span></b><span data-t="st3">languages, English and French from day one</span></div>
+    <div><b><span>0</span></b><span data-t="st4">accounts needed to try our products here</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="band alt">
+  <div class="wrap">
+   <div class="eyebrow" data-t="ebProd">Products</div>
+   <h2 data-t="prH2">Our products</h2>
+   <p class="lead" data-t="prLead">Two focused tools. Each one is free on this site, no account needed.</p>
+   <div class="grid3" id="tiles"></div>
+  </div>
+ </div>
+
+ <div class="band navyband">
+  <div class="wrap">
+   <div class="eyebrow" data-t="ebPrinc">Principles</div>
+   <h2 data-t="wH2">How we work</h2>
+   <div class="princ">
+    <div><div class="k">i.</div><h3 data-t="w1h">Truth-Lock</h3><p data-t="w1">Our tools never invent experience, inflate numbers or promise what they can't deliver. If we can't verify it, we don't say it.</p></div>
+    <div><div class="k">ii.</div><h3 data-t="w2h">Held to the highest standards</h3><p data-t="w2">Every release goes through test plans, regression passes and real-device checks before it reaches you. Quality is part of how we build, not a step at the end.</p></div>
+    <div><div class="k">iii.</div><h3 data-t="w3h">Private by default</h3><p data-t="w3">HireReady keeps your resume in your own browser, and the demos on this site run entirely on your device. Nothing is uploaded.</p></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="band alt">
+  <div class="wrap feature" style="--c:var(--hr)">
+   <div>
+    <div class="eyebrow" data-t="ebFeat">Featured product</div><br><span class="pill" data-t="hrPillS">Live on the Chrome Web Store</span>
+    <h2 style="margin-top:14px" data-t="fH2">HireReady: your resume, matched to the job in front of you.</h2>
+    <ul class="ticks" data-t="fTicks"><li>Optimizes your resume for a specific posting in about a minute</li><li>Grabs the job straight from LinkedIn and other job pages</li><li>Checks ATS formatting and flags knockout requirements</li><li>Asks "Real or scam?" before you apply</li></ul>
+    <div class="btns"><a class="btn" href="#hireready" data-t="tryHr">Try HireReady free</a><a class="btn ghost" href="https://chromewebstore.google.com/detail/omebfpcbpbaeceoiohoodanmiiebhgnf" data-t="addChrome">Add to Chrome</a></div>
+   </div>
+   <div class="stage" style="display:flex;justify-content:center" data-mock="hr"></div>
+  </div>
+ </div>
+
+ <div class="band">
+  <div class="wrap quoteb">
+   <q data-t="qt">Every tool we make starts with one question: what does this person need to feel confident about their next step?</q>
+   <cite data-t="qtC">The Atelier Alessora approach</cite>
+  </div>
+ </div>
+
+ <div class="band alt">
+  <div class="wrap">
+   <div class="eyebrow" data-t="ebProc">Process</div>
+   <h2 data-t="pcH">From an uncertain moment to a tool you can trust.</h2>
+   <div class="steps">
+    <div><div class="n">1</div><h3 data-t="p1h">Find the moment</h3><p data-t="p1">We start with a real, stressful moment: the silent job search, the first investing question.</p></div>
+    <div><div class="n">2</div><h3 data-t="p2h">Build the honest version</h3><p data-t="p2">The smallest tool that actually helps, with no invented claims and no dark patterns.</p></div>
+    <div><div class="n">3</div><h3 data-t="p3h">Test to the highest standard</h3><p data-t="p3">Test plans, regression passes and real-device checks before anything reaches you.</p></div>
+    <div><div class="n">4</div><h3 data-t="p4h">Ship in two languages</h3><p data-t="p4">English and French from day one, then improve with what real people tell us.</p></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="band">
+  <div class="wrap">
+   <div style="text-align:center"><div class="eyebrow" data-t="ebFaq">Questions</div><h2 data-t="faqH">Frequently asked</h2></div>
+   <div class="faq"><details><summary data-t="q1">Are the demos really free?</summary><p data-t="q1a">Yes. Each product has free tries right on this site, with no account and no card. HireReady is unlimited and Stocklandyard has three.</p></details><details><summary data-t="q2">Is my resume uploaded anywhere?</summary><p data-t="q2a">Not on this site. The HireReady demo reads your file inside your own browser. The extension keeps your resume locally in Chrome and only sends the text you choose when you ask it to optimize.</p></details><details><summary data-t="q3">Is Stocklandyard financial advice?</summary><p data-t="q3a">No. Stocklandyard is an educational tool. It teaches you how to think about investing and what to research; every decision stays yours.</p></details><details><summary data-t="q4">Do you work with career centres and schools?</summary><p data-t="q4a">Yes. HireReady has a student plan, and we are happy to talk with career centres and student groups. Reach us through the Contact page.</p></details><details><summary data-t="q5">Is everything available in French?</summary><p data-t="q5a">Yes. The site and our products are built in English and French from the start.</p></details></div>
+  </div>
+ </div>
+
+ <div class="band">
+  <div class="wrap ctaband">
+   <div><h2 data-t="ctaH">Find your way, starting today.</h2><p data-t="ctaP">Try any of our products free, or get in touch about partnerships and student programs.</p></div>
+   <div class="btns"><a class="btn" href="#products" data-t="ctaB1">Try a product</a><a class="btn ghost" href="#contact" data-t="ctaB2">Contact us</a></div>
+  </div>
+ </div>
+</section>
+
+<!-- ABOUT -->
+<section data-view="about">
+ <div class="band">
+  <div class="wrap two-col">
+   <div>
+    <h1 data-t="aH1">Tools people can trust when it matters.</h1>
+    <p class="lead" data-t="aLead">Atelier Alessora is an independent product studio based in Montreal, Québec. Our tools help people through life's uncertain moments: HireReady helps job seekers put their best resume forward, and Stocklandyard helps people understand investing.</p>
+    <h3 style="margin-top:32px" data-t="aNameH2">Our name, our mission</h3>
+    <div class="namebox"><p data-t="aName" style="margin:0"><b>Atelier</b> is French for workshop, a place where things are made with care. <b>Alessora</b> is a name we created, loosely inspired by the Greek Alexios, meaning "defender" or "protector." Together they describe what we want to be: a workshop that builds things which look out for the people using them.</p></div>
+        <p data-t="aGoal2">That’s our mission too. In the long run, we want software that brings people together instead of setting them against each other, starting with hiring: tools that help applicants and companies understand each other. HireReady is the first step.</p>
+    <h3 style="margin-top:28px" data-t="aStoryH">Why we exist</h3>
+    <p data-t="aStory1">Most of life's big moments start in the unknown. You send a resume and hear nothing back. You want to understand investing, but every app assumes you already know how.</p>
+    <p data-t="aStory2">Those moments don't need more noise. They need a clear next step and a tool you can trust. That is what we build.</p>
+   </div>
+   <div style="display:grid;gap:20px">
+    <div class="panel">
+     <h3 data-t="fdH">Founder</h3>
+     <p data-t="fd1"><b>Mayank Babbar</b> spent more than eight years in AAA game quality assurance, helping ship games played by millions, before founding Atelier Alessora.</p>
+     <ul class="creds"><li>Battlefield 6</li><li>Assassin's Creed Valhalla</li><li>Fortnite</li><li>Darkest Dungeon 2</li><li>Gorilla Tag VR</li></ul>
+     <p data-t="fd2" style="margin:0">That work taught one lesson that shapes everything here: people trust what works, every single time. So we test hard, keep our promises small, and never claim what we can't verify.</p>
+     <p style="margin:16px 0 0"><a class="btn ghost sm" href="https://www.linkedin.com/in/hire-mayank-babbar/" data-t="fdLi">Mayank on LinkedIn</a></p>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="band alt">
+  <div class="wrap">
+   <h2 data-t="wH2">How we work</h2>
+   <div class="cols3">
+    <div><div class="k">01</div><h3 data-t="w1h">Truth-Lock</h3><p data-t="w1">Our tools never invent experience, inflate numbers or promise what they can't deliver. If we can't verify it, we don't say it.</p></div>
+    <div><div class="k">02</div><h3 data-t="w2h">Held to the highest standards</h3><p data-t="w2">Every release goes through test plans, regression passes and real-device checks before it reaches you. Quality is part of how we build, not a step at the end.</p></div>
+    <div><div class="k">03</div><h3 data-t="w3h">Private by default</h3><p data-t="w3">HireReady keeps your resume in your own browser, and the demos on this site run entirely on your device. Nothing is uploaded.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PRODUCTS -->
+<section data-view="products">
+ <div class="band tight">
+  <div class="wrap"><h1 data-t="prH2">Our products</h1><p class="lead" data-t="pLead">Two tools built on one idea: help people find their way. Each one is free to try on this site.</p></div>
+ </div>
+ <div class="band" style="padding-top:0"><div class="wrap" id="prows"></div></div>
+</section>
+
+<!-- HIREREADY -->
+<section data-view="hireready" style="--c:var(--hr)">
+ <div class="band navyband" style="padding-bottom:0">
+  <div class="wrap phero">
+   <div style="padding-bottom:clamp(36px,5vw,64px)">
+    <a class="back" href="#products" data-t="back">&larr; All products</a>
+    <h1>HireReady</h1>
+    <p class="lead" data-t="hrLead">Your resume, optimized for the job in front of you in about a minute, without inventing a single fact. Plus a scam check before you apply.</p>
+    <p><span class="pill" data-t="hrPillS">Live on the Chrome Web Store</span></p>
+    <div class="btns"><a class="btn" href="https://chromewebstore.google.com/detail/omebfpcbpbaeceoiohoodanmiiebhgnf" data-t="addFree">Add to Chrome, it’s free</a><a class="btn ghost" href="#hrDemo" id="toHr" data-t="tryBelow">Try it below</a></div><p class="hr-mini"><a href="#scDemo" data-t="scJump">Got a suspicious job post? Check it for scams &rarr;</a></p>
+   </div>
+   <div class="stage" data-mock="hr"></div>
+  </div>
+ </div>
+ <div class="band">
+  <div class="wrap">
+   <div class="eyebrow" data-t="hwEb">Why job seekers install it</div>
+   <h2 data-t="hwH">The job search is hard enough. Your tools shouldn’t be.</h2>
+   <div class="pain">
+    <div><span class="pain-q" data-t="pn1q">“I send the same resume everywhere and hear nothing back.”</span><h3 data-t="pn1h">Optimized for every posting</h3><p data-t="pn1">HireReady reads the job you’re looking at and optimizes your resume for it in about a minute, using only what’s already true about you.</p></div>
+    <div><span class="pain-q" data-t="pn2q">“Is this job even real?”</span><h3 data-t="pn2h">Real or scam? before you apply</h3><p data-t="pn2">It checks the posting for the red flags scammers rely on, before you share your name, address or banking details.</p></div>
+    <div><span class="pain-q" data-t="pn3q">“I think a robot rejected me.”</span><h3 data-t="pn3h">ATS health check</h3><p data-t="pn3">A format scanner, a knockout pre-check and a job freshness check catch the problems that get good candidates filtered out.</p></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="band alt">
+  <div class="wrap">
+   <div class="eyebrow" data-t="hhEb">How it works</div>
+   <h2 data-t="hhH">From job post to optimized resume in minutes.</h2>
+   <div class="steps">
+    <div><div class="n">1</div><h3 data-t="hh1h">Open a job</h3><p data-t="hh1">On LinkedIn or most job pages. HireReady grabs the posting for you; no copying and pasting.</p></div>
+    <div><div class="n">2</div><h3 data-t="hh2h">Pick your style</h3><p data-t="hh2">Standard, STAR, Google XYZ, or Keep my voice if you like how you already write.</p></div>
+    <div><div class="n">3</div><h3 data-t="hh3h">Optimize and review</h3><p data-t="hh3">Get a resume matched to the posting, check every change, and download it.</p></div>
+    <div><div class="n">4</div><h3 data-t="hh4h">Apply with confidence</h3><p data-t="hh4">Run Real or scam? first, then send a resume that speaks the job’s language.</p></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="band">
+  <div class="wrap ba-wrap">
+   <div>
+    <div class="eyebrow" data-t="baEb">Truth-Lock in action</div>
+    <h2 data-t="baH">Same facts. Sharper words.</h2>
+    <p class="lead" data-t="baP">Other AI tools happily invent numbers and skills you don’t have. HireReady rewrites what’s true so it lands, and never adds what isn’t.</p>
+   </div>
+   <div class="ba">
+    <div class="ba-card"><span class="ba-tag" data-t="baB">Before</span><p data-t="baBt">Did testing for weekly releases, wrote bugs in Jira, worked with devs.</p></div>
+    <div class="ba-arrow" aria-hidden="true">&darr;</div>
+    <div class="ba-card on"><span class="ba-tag" data-t="baA">After</span><p data-t="baAt">Ran regression testing for weekly releases, logged reproducible bugs in Jira and partnered with developers to triage them.</p></div>
+    <p class="note" data-t="baN">Illustrative example. No invented metrics, no invented skills.</p>
+   </div>
+  </div>
+ </div>
+
+ <div class="band"><div class="wrap pgrid">
+  <div class="dcol">
+  <div class="demo" id="hrDemo">
+   <div class="dtop"><h3 data-t="hrTry">Try HireReady</h3><span class="tries" data-t="scFree">Free, unlimited</span></div>
+   <div class="step">
+    <span class="lab" data-t="hrS1">1. Your resume</span>
+    <div class="drop" id="drop">
+     <p data-t="hrDrop">Upload a PDF, Word (.docx) or text file</p>
+     <div class="row">
+      <label class="btn sm c-btn" style="margin:0" for="hrFile" tabindex="0" data-t="hrChoose">Choose a file</label>
+      <input type="file" id="hrFile" accept=".pdf,.docx,.txt,.md,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+      <span class="or" data-t="or">or</span>
+      <button class="btn sm ghost" type="button" id="hrSampleRes" data-t="hrSampleRes">Use sample resume</button>
+     </div>
+    </div>
+    <p class="status" id="hrResSt" aria-live="polite"></p>
+   </div>
+   <div class="step">
+    <span class="lab" data-t="hrS2">2. The job</span>
+    <div class="tabs" id="hrTabs" role="group">
+     <button type="button" aria-pressed="true" data-m="link" data-t="tLink">Paste a link</button><button type="button" aria-pressed="false" data-m="text" data-t="tText">Paste the text</button><button type="button" aria-pressed="false" data-m="sample" data-t="tSample">Use sample job</button>
+    </div>
+    <div data-pane="link"><div class="lnk"><input type="url" id="hrUrl" placeholder="https://www.linkedin.com/jobs/view/..." aria-label="Job link"><button class="btn sm c-btn" type="button" id="hrGet" data-t="hrGet">Get the job</button></div></div>
+    <div data-pane="text" hidden><textarea id="hrJob" aria-label="Job posting"></textarea></div>
+    <div data-pane="sample" hidden><p class="note" style="margin:0" data-t="hrSampleJob">Sample job loaded: QA Engineer.</p></div>
+    <p class="status" id="hrJobSt" aria-live="polite"></p>
+   </div>
+   <button class="btn run c-btn" id="hrRun" disabled data-t="hrRun">Check my match</button>
+   <p class="note" data-t="hrPriv">Your resume is read in your browser and is not uploaded anywhere.</p>
+   <div class="out" id="hrOut" aria-live="polite"></div>
+   <div class="lock"><h3 data-t="hrLockH">You've used your free try</h3><p data-t="hrLockP">The full extension optimizes your resume for each posting, grabs jobs straight from the page you're on, and flags fake listings.</p><a class="btn" href="https://chromewebstore.google.com/detail/omebfpcbpbaeceoiohoodanmiiebhgnf" data-t="hrGetExt">Get HireReady for Chrome</a></div>
+  </div>
+  <div class="demo" id="scDemo">
+   <div class="dtop"><h3 data-t="scH">Real or scam? Check a job post</h3><span class="tries" data-t="scFree">Free, unlimited</span></div>
+   <p class="note" style="margin:0 0 12px" data-t="scIntro">Paste any job posting, email or message from a recruiter. We’ll look for the red flags scammers rely on.</p>
+   <textarea id="scText" aria-label="Job posting to check" data-tph="scPh"></textarea>
+   <div class="row" style="justify-content:flex-start;margin-top:10px"><button class="btn sm ghost" type="button" id="scBad" data-t="scBad">Try a suspicious post</button><button class="btn sm ghost" type="button" id="scGood" data-t="scGood">Try a real post</button></div>
+   <button class="btn run c-btn" id="scRun" data-t="scRun">Check this job</button>
+   <div class="out" id="scOut" aria-live="polite"></div>
+  </div>
+  </div>
+  <aside class="panel side">
+   <h3 data-t="hrSideH">What the full extension does</h3>
+   <ul data-t="hrSideL"><li>Optimizes your resume for a specific posting in about a minute</li><li>Four styles: Standard, STAR, Google XYZ or Keep my voice</li><li>Grabs the job straight from LinkedIn and other job pages</li><li>ATS health check: format scanner, knockout pre-check and job freshness</li><li>"Real or scam?" check before you apply</li></ul>
+   <p class="note" style="margin-bottom:14px" data-t="hrPrice">Free to start. Paid plans from CA$3.99, plus a student plan.</p>
+   <p class="note" data-t="hrPrevNote">This page shows a preview: match score, format scan and knockout check. The extension adds AI optimization, and Truth-Lock keeps every claim yours.</p>
+   <a class="btn" style="margin-top:16px" href="https://chromewebstore.google.com/detail/omebfpcbpbaeceoiohoodanmiiebhgnf" data-t="addChrome">Add to Chrome</a>
+  </aside>
+ </div></div>
+ <div class="band" style="padding-top:0">
+  <div class="wrap ctaband">
+   <div><h2 data-t="hcH">Your next application deserves better than a generic resume.</h2><p data-t="hcP">Free to start. Paid plans from CA$3.99, plus a student plan. Your resume stays in your browser.</p></div>
+   <div class="btns"><a class="btn" href="https://chromewebstore.google.com/detail/omebfpcbpbaeceoiohoodanmiiebhgnf" data-t="addFree">Add to Chrome, it’s free</a></div>
+  </div>
+ </div>
+</section>
+
+<!-- SOUPER GIGI -->
+<!-- STOCKLANDYARD -->
+<section data-view="stocklandyard" style="--c:var(--sy)">
+ <div class="band navyband" style="padding-bottom:0">
+  <div class="wrap phero">
+   <div style="padding-bottom:clamp(36px,5vw,64px)">
+    <a class="back" href="#products" data-t="back">&larr; All products</a>
+    <h1>Stocklandyard</h1>
+    <p class="lead" data-t="syLead">Investigate before you invest. An educational tool that teaches you to decide, rather than deciding for you.</p>
+    <p><span class="pill" data-t="syPill">Educational tool</span></p>
+    <div class="btns"><a class="btn" href="#syDemo" data-t="tryLesson">Try it below</a><a class="btn ghost" href="https://scintillating-narwhal-44b290.netlify.app/" data-t="ggOpen">Open the app</a></div>
+   </div>
+   <div class="stage" data-mock="sy"></div>
+  </div>
+ </div>
+ <div class="band"><div class="wrap pgrid">
+  <div class="demo" id="syDemo">
+   <div class="dtop"><h3 data-t="syTry">Try Stocklandyard</h3><span class="tries" data-tries="stocklandyard"></span></div>
+   <p class="note" style="margin:0" data-t="syHow">The Learn pipeline is free to explore. Each starter framework from Budget uses one try.</p>
+   <div class="sy-app" id="syApp"></div>
+   <div class="lock"><h3 data-t="syLockH">You've used your 3 free frameworks</h3><p data-t="syLockP">The full app adds the market in plain English, a watchlist with alerts, the detective's desk and Ask, for questions no matter how basic.</p><a class="btn" href="https://scintillating-narwhal-44b290.netlify.app/" data-t="syOpenFull">Open Stocklandyard</a></div>
+  </div>
+  <aside class="panel side">
+   <h3 data-t="sySideH">Six tabs, one habit</h3>
+   <ul data-t="sySideL"><li><b>Learn:</b> a six-step training pipeline with checkpoints</li><li><b>Budget:</b> what a starter framework could look like for your amount</li><li><b>Today:</b> the market in plain English, from live headlines</li><li><b>Watch:</b> a watchlist that alerts you when a stock moves</li><li><b>Assist:</b> the detective's desk for researching a company</li><li><b>Ask:</b> no question too basic</li></ul>
+   <p class="note" data-t="syDisc">For education only, not financial advice. Example tickers are things to research, not recommendations. All investing decisions are yours.</p>
+  </aside>
+ </div></div>
+</section>
+<!-- CONTACT -->
+<section data-view="contact">
+ <div class="band">
+  <div class="wrap">
+   <h1 data-t="cH1">Contact</h1>
+   <p class="lead" data-t="cLead">Questions, partnerships, career centres or press: we'd like to hear from you.</p>
+   <div class="cgrid">
+    <div class="panel"><h3 data-t="c1h">Partnerships and general</h3><p data-t="c1">Reach the founder directly on LinkedIn.</p><p style="margin-top:12px"><a href="https://www.linkedin.com/in/hire-mayank-babbar/">linkedin.com/in/hire-mayank-babbar</a></p></div>
+    <div class="panel"><h3 data-t="c2h">HireReady support</h3><p data-t="c2">Help with the extension, plans and billing.</p><p style="margin-top:12px"><span class="v">hireready.support@gmail.com</span></p></div>
+    <div class="panel"><h3 data-t="c3h">Career centres and student groups</h3><p data-t="c3">Ask us about the HireReady student plan for your school.</p><p style="margin-top:12px"><span class="v" data-t="c3v">Message us on LinkedIn</span></p></div>
+   </div>
+   <p class="note" style="margin-top:28px" data-t="cAddr">Atelier Alessora · Montreal, Québec, Canada</p>
+  </div>
+ </div>
+</section>
+
+<!-- PRIVACY -->
+<section data-view="privacy">
+ <div class="band"><div class="wrap legal" data-t="privacyBody">
+  <h1>Privacy</h1>
+  <p class="note">Last updated: November 30, 2026</p>
+  <p>Atelier Alessora ("we") respects your privacy. This page explains what happens to your information when you use this website. Each of our products also has its own privacy policy, available where you download or use it.</p>
+  <h3>The demos on this website</h3>
+  <ul><li>Product demos run entirely in your web browser. When you choose a resume file, it is read on your device and is not uploaded to us or stored by us.</li><li>Job postings and other text you paste stay in your browser and are cleared when you leave the page.</li><li>We do not use advertising trackers or sell personal information.</li></ul>
+  <h3>Information stored in your browser</h3>
+  <p>We save two small settings in your browser's local storage: your language choice and how many free demo tries you have left. You can remove them at any time by clearing your browser's site data.</p>
+  <h3>Third-party services</h3>
+  <p>This site loads fonts from Google Fonts and file-reading tools from a public code library (cdnjs). Those providers may receive technical information such as your IP address. Links to the Chrome Web Store, LinkedIn and Instagram are governed by those services' own policies.</p>
+  <h3>HireReady</h3>
+  <p>The HireReady extension stores your resume locally in Chrome on your device. Paid plans also keep a synced copy linked to your email. To optimize a resume, the extension sends the resume and job text you choose to its servers for processing. See HireReady's listing on the Chrome Web Store for its full privacy details.</p>
+  <h3>Contact</h3>
+  <p>For privacy questions, contact us through the details on our Contact page.</p>
+ </div></div>
+</section>
+
+<!-- TERMS -->
+<section data-view="terms">
+ <div class="band"><div class="wrap legal" data-t="termsBody">
+  <h1>Terms of use</h1>
+  <p class="note">Last updated: November 30, 2026</p>
+  <p>By using this website you agree to these terms. If you do not agree, please do not use the site.</p>
+  <h3>Product previews</h3>
+  <p>The demos on this site are simplified previews of our products. Their results are indicative only and are not the full product experience. Free tries are limited per browser.</p>
+  <h3>Educational content</h3>
+  <p>Stocklandyard and any investing content on this site are for education only and are not financial, investment, tax or legal advice. Example rates are illustrations; real returns vary and are not guaranteed.</p>
+  <h3>Your responsibility</h3>
+  <p>You are responsible for what you include in your resume and job applications. HireReady is designed never to invent experience, and you should review every change before you use it.</p>
+  <h3>Intellectual property</h3>
+  <p>The Atelier Alessora name and logo, HireReady, Stocklandyard, and the content of this site belong to Atelier Alessora. Please do not copy or reuse them without permission.</p>
+  <h3>No warranty</h3>
+  <p>This site is provided "as is." To the extent permitted by law, we are not liable for losses arising from its use.</p>
+  <h3>Governing law</h3>
+  <p>These terms are governed by the laws of the Province of Québec and the federal laws of Canada that apply there.</p>
+ </div></div>
+</section>
+</main>
+
+<footer>
+ <div class="fgrid">
+  <div>
+   <a class="brand" href="#home" style="padding:0;--cut:var(--navy2)"><svg viewBox="0 0 600 560" style="width:32px;height:30px"><use href="#logo"/></svg><span style="display:inline">ATELIER ALESSORA</span></a>
+   <p class="ser" style="color:var(--gold);font-size:20px;margin:14px 0 4px" data-t="tag">From unknown to your own.</p>
+   <p style="margin:0;font-size:15px" data-t="city">Montreal, Québec, Canada</p>
+  </div>
+  <div><h4 data-t="nProd">Products</h4><a href="#hireready">HireReady</a><a href="#stocklandyard">Stocklandyard</a></div>
+  <div><h4 data-t="fStudio">Studio</h4><a href="#about" data-t="nAbout">About</a><a href="#contact" data-t="nContact">Contact</a><a href="https://www.linkedin.com/in/hire-mayank-babbar/">LinkedIn</a></div>
+  <div><h4 data-t="fLegal">Legal</h4><a href="#privacy" data-t="nPriv">Privacy</a><a href="#terms" data-t="nTerms">Terms of use</a></div>
+ </div>
+ <div class="copy"><span data-t="rights">&copy; 2026 Atelier Alessora. All rights reserved.</span><span data-t="neq">Registered business in Québec · NEQ 2282811845</span></div>
+</footer>
+<button id="top" type="button" aria-label="Back to top">&uarr;</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js" defer></script>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+const STORE='https://chromewebstore.google.com/detail/omebfpcbpbaeceoiohoodanmiiebhgnf';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const q='’';
+
+const FR={
+nHome:'Accueil',nProd:'Produits',nAbout:'À propos',nContact:'Contact',nPriv:'Confidentialité',nTerms:'Conditions d'+q+'utilisation',fStudio:'Studio',fLegal:'Mentions légales',
+tag:'De l'+q+'inconnu à votre voie.',city:'Montréal (Québec), Canada',rights:'&copy; 2026 Atelier Alessora. Tous droits réservés.',neq:'Entreprise immatriculée au Québec · NEQ 2282811845',
+hH1:'Des logiciels honnêtes pour les moments incertains de la vie.',
+hLead:'Atelier Alessora est un studio de produits établi à Montréal. Nos outils aident les chercheurs d'+q+'emploi à présenter leur meilleur CV et les gens à comprendre l'+q+'investissement, et chaque version respecte les plus hautes normes de qualité.',
+hCta1:'Découvrir nos produits',hCta2:'À propos du studio',fProducts:'produits',fFree:'Essai gratuit, sans compte',fBil:'En français et en anglais',fMtl:'Établi à Montréal',
+prH2:'Nos produits',prLead:'Deux outils ciblés. Chacun est gratuit sur ce site, sans créer de compte.',
+wH2:'Notre façon de travailler',w1h:'Truth-Lock',w1:'Nos outils n'+q+'inventent jamais d'+q+'expérience, ne gonflent jamais les chiffres et ne promettent rien qu'+q+'ils ne peuvent tenir. Si nous ne pouvons pas le vérifier, nous ne le disons pas.',
+w2h:'Les plus hautes normes',w2:'Chaque version passe par des plans de test, des tests de régression et des vérifications sur appareils réels avant de vous parvenir. La qualité fait partie de notre façon de créer, pas d'+q+'une étape à la fin.',
+w3h:'Confidentiel par défaut',w3:'HireReady conserve votre CV dans votre propre navigateur, et les démos de ce site s'+q+'exécutent entièrement sur votre appareil. Rien n'+q+'est téléversé.',
+hrPillS:'Offert sur le Chrome Web Store',fH2:'HireReady : votre CV, aligné sur l'+q+'offre devant vous.',
+fTicks:'<li>Optimise votre CV pour une offre précise en environ une minute</li><li>Récupère l'+q+'offre directement depuis LinkedIn et d'+q+'autres sites d'+q+'emploi</li><li>Vérifie la mise en forme ATS et signale les critères éliminatoires</li><li>Vérifie « Vraie ou arnaque? » avant que vous postuliez</li>',
+tryHr:'Essayer HireReady gratuitement',addChrome:'Ajouter à Chrome',ctaH:'Trouvez votre voie, dès aujourd'+q+'hui.',ctaP:'Essayez gratuitement l'+q+'un de nos produits, ou écrivez-nous au sujet de partenariats et de programmes étudiants.',ctaB1:'Essayer un produit',ctaB2:'Nous joindre',
+aH1:'Des outils dignes de confiance quand ça compte.',
+aLead:'Atelier Alessora est un studio de produits indépendant établi à Montréal (Québec). Nos outils aident les gens à traverser les moments incertains de la vie : HireReady aide les chercheurs d'+q+'emploi à présenter leur meilleur CV, et Stocklandyard aide les gens à comprendre l'+q+'investissement.',
+aStoryH:'Pourquoi nous existons',aStory1:'La plupart des grands moments de la vie commencent dans l'+q+'inconnu. Vous envoyez un CV et n'+q+'avez aucune réponse. Vous voulez comprendre l'+q+'investissement, mais chaque appli suppose que vous savez déjà comment faire.',
+aStory2:'Ces moments n'+q+'ont pas besoin de plus de bruit. Ils ont besoin d'+q+'une prochaine étape claire et d'+q+'un outil digne de confiance. C'+q+'est ce que nous créons.',
+aNameH:'Notre nom',aName:'Un <b>atelier</b> est un lieu où l'+q+'on fabrique les choses avec soin. <b>Alessora</b> est un nom que nous avons créé, librement inspiré du prénom grec Alexios, qui signifie « défenseur » ou « protecteur ». Ensemble, ils décrivent ce que nous voulons être : un atelier qui crée des outils qui veillent sur les gens qui les utilisent.',
+aGoalH:'Notre mission',aGoal:'Notre objectif à long terme : des logiciels qui rapprochent les gens au lieu de les opposer, à commencer par l'+q+'embauche. Des outils qui aident les candidats et les entreprises à mieux se comprendre, plutôt que d'+q+'armer un camp contre l'+q+'autre. HireReady en est la première étape.',
+fdH:'Fondateur',fd1:'<b>Mayank Babbar</b> a passé plus de huit ans en assurance qualité dans l'+q+'industrie du jeu vidéo AAA, à contribuer à la sortie de jeux joués par des millions de personnes, avant de fonder Atelier Alessora.',
+fd2:'Ce travail lui a appris une leçon qui guide tout ici : les gens font confiance à ce qui fonctionne, chaque fois. Alors nous testons rigoureusement, nous faisons des promesses modestes et nous n'+q+'affirmons jamais ce que nous ne pouvons pas vérifier.',
+fdLi:'Mayank sur LinkedIn',tlH:'Étapes clés',
+tl:'<li><b>Février 2026</b>Début du développement de HireReady.</li><li><b>Octobre 2026</b>HireReady 2.2 est offert sur le Chrome Web Store.</li><li><b>Novembre 2026</b>HireReady ajoute la vérification « Vraie ou arnaque? ».</li><li style="padding-bottom:0"><b>Novembre 2026</b>Atelier Alessora est immatriculée au Québec.</li>',
+pLead:'Deux outils fondés sur une même idée : aider les gens à trouver leur voie. Chacun s'+q+'essaie gratuitement sur ce site.',
+back:'&larr; Tous les produits',tryBelow:'Essayer ci-dessous',tryLesson:'Essayer une leçon ci-dessous',
+hrLead:'Un optimiseur de CV propulsé par l'+q+'IA pour Chrome, qui aligne votre CV sur l'+q+'offre d'+q+'emploi devant vous, sans inventer un seul fait.',
+hrTry:'Essayez HireReady',hrS1:'1. Votre CV',hrDrop:'Téléversez un fichier PDF, Word (.docx) ou texte',hrChoose:'Choisir un fichier',or:'ou',hrSampleRes:'Utiliser un CV exemple',
+hrS2:'2. L'+q+'offre d'+q+'emploi',tLink:'Coller un lien',tText:'Coller le texte',tSample:'Utiliser une offre exemple',hrGet:'Récupérer l'+q+'offre',hrSampleJob:'Offre exemple chargée : ingénieur·e AQ.',
+hrRun:'Vérifier ma compatibilité',hrPriv:'Votre CV est lu dans votre navigateur et n'+q+'est téléversé nulle part.',
+hrLockH:'Vous avez utilisé votre essai gratuit',hrLockP:'L'+q+'extension complète optimise votre CV pour chaque offre, récupère les offres directement depuis la page où vous êtes et signale les fausses annonces.',hrGetExt:'Obtenir HireReady pour Chrome',
+hrSideH:'Ce que fait l'+q+'extension complète',hrSideL:'<li>Optimise votre CV pour une offre précise en environ une minute</li><li>Quatre styles : Standard, STAR, Google XYZ ou Garder ma voix</li><li>Récupère l'+q+'offre directement depuis LinkedIn et d'+q+'autres sites d'+q+'emploi</li><li>Bilan ATS : analyse du format, critères éliminatoires et fraîcheur de l'+q+'offre</li><li>Vérification « Vraie ou arnaque? » avant de postuler</li>',
+hrPrice:'Gratuit pour commencer. Forfaits payants à partir de 3,99 $ CA, et un forfait étudiant.',
+hrPrevNote:'Cette page présente un aperçu : score de compatibilité, analyse du format et critères éliminatoires. L'+q+'extension ajoute l'+q+'optimisation par IA, et Truth-Lock garantit que chaque affirmation reste la vôtre.',
+ggLead:'Le souper choisi selon votre humeur, pas en faisant défiler. Dites à Gigi comment vous vous sentez et recevez quatre idées, pas quatre mille.',ggPill:'Prototype, de retour en 2027',ggFollowS:'Suivre sur Instagram',
+ggQ:'Comment vous sentez-vous ce soir?',ggTimeQ:'Combien de temps avez-vous?',ggQuick:'Moins de 30 minutes',ggAny:'Pas pressé',ggRun:'Décide pour moi',
+ggLockH:'Vous avez utilisé vos 2 décisions gratuites',ggLockP:'L'+q+'appli complète Souper Gigi ajoute Demande à Gigi, des liens de livraison et de recettes, une mémoire du foyer pour éviter les répétitions, et le français québécois.',ggFollow:'Suivre Gigi sur Instagram',
+ggSideH:'Pourquoi Souper Gigi',ggSideL:'<li>L'+q+'humeur d'+q+'abord : du réconfort quand ça va mal, du rapide quand vous êtes fatigué</li><li>Choisit au lieu de lister : quatre options, choisies pour vous</li><li>Du réconfort pour les jours de maladie et les soirs sans appétit</li><li>Demandez tout à Gigi : recettes, restos à proximité, ce qu'+q+'il y a dans votre frigo</li><li>Conçu en anglais et en français québécois</li>',
+ggNote:'Souper Gigi est en développement. Cet aperçu utilise un petit menu intégré pour montrer comment se vit un choix basé sur l'+q+'humeur.',
+syLead:'Un outil éducatif qui aide les gens à comprendre l'+q+'investissement, une leçon en langage simple à la fois.',syPill:'Outil éducatif',
+syH:'Leçon : comment l'+q+'argent fructifie',syIntro:'Choisissez un montant et une durée, puis regardez les intérêts composés faire leur travail.',syMoL:'Montant mensuel',perMo:'par mois',syYrL:'Années',
+syRateL:'Rendement annuel moyen (taux d'+q+'exemple)',r3:'Prudent 3 %',r5:'Équilibré 5 %',r7:'Croissance 7 %',syRun:'Voir la leçon',
+syLockH:'Vous avez utilisé vos 2 leçons gratuites',syLockP:'Stocklandyard transforme des idées comme celle-ci en courtes leçons, en exemples en direct et en Bull Run, un jeu pour s'+q+'exercer sans argent réel.',syAsk:'Demander l'+q+'accès',
+sySideH:'Ce que vous apprendrez',sySideL:'<li>Les bases, de ce qu'+q+'est une action à l'+q+'importance du temps</li><li>Des leçons en langage simple qui partent de zéro</li><li>Des cotes en direct pour voir chaque leçon en action</li><li>Bull Run, un jeu pour s'+q+'exercer sans argent réel</li>',
+syDisc:'À des fins éducatives seulement, pas un conseil financier. Les taux sont des exemples simples à croissance constante; les marchés réels montent et descendent, et rien n'+q+'est garanti.',
+cH1:'Nous joindre',cLead:'Questions, partenariats, centres de carrière ou médias : nous serons heureux de vous lire.',c1h:'Partenariats et questions générales',c1:'Joignez directement le fondateur sur LinkedIn.',c2h:'Soutien HireReady',c2:'Aide pour l'+q+'extension, les forfaits et la facturation.',c3h:'Centres de carrière et associations étudiantes',c3:'Renseignez-vous sur le forfait étudiant HireReady pour votre établissement.',c3v:'Écrivez-nous sur LinkedIn',cAddr:'Atelier Alessora · Montréal (Québec), Canada',
+privacyBody:'<h1>Confidentialité</h1><p class="note">Dernière mise à jour : 30 novembre 2026</p><p>Atelier Alessora (« nous ») respecte votre vie privée. Cette page explique ce qu'+q+'il advient de vos renseignements lorsque vous utilisez ce site. Chacun de nos produits a aussi sa propre politique de confidentialité, offerte là où vous le téléchargez ou l'+q+'utilisez.</p><h3>Les démos de ce site</h3><ul><li>Les démos s'+q+'exécutent entièrement dans votre navigateur. Lorsque vous choisissez un CV, il est lu sur votre appareil; il ne nous est pas transmis et nous ne le conservons pas.</li><li>Les offres d'+q+'emploi et autres textes que vous collez restent dans votre navigateur et sont effacés lorsque vous quittez la page.</li><li>Nous n'+q+'utilisons aucun traceur publicitaire et ne vendons aucun renseignement personnel.</li></ul><h3>Renseignements conservés dans votre navigateur</h3><p>Nous enregistrons deux petits réglages dans le stockage local de votre navigateur : votre choix de langue et le nombre d'+q+'essais gratuits qu'+q+'il vous reste. Vous pouvez les supprimer en tout temps en effaçant les données du site dans votre navigateur.</p><h3>Services tiers</h3><p>Ce site charge des polices de Google Fonts et des outils de lecture de fichiers d'+q+'une bibliothèque de code publique (cdnjs). Ces fournisseurs peuvent recevoir des renseignements techniques comme votre adresse IP. Les liens vers le Chrome Web Store, LinkedIn et Instagram sont régis par les politiques de ces services.</p><h3>HireReady</h3><p>L'+q+'extension HireReady conserve votre CV localement dans Chrome, sur votre appareil. Les forfaits payants conservent aussi une copie synchronisée liée à votre courriel. Pour optimiser un CV, l'+q+'extension envoie le CV et le texte de l'+q+'offre que vous choisissez à ses serveurs pour traitement. Consultez la fiche de HireReady sur le Chrome Web Store pour tous les détails.</p><h3>Nous joindre</h3><p>Pour toute question sur la confidentialité, utilisez les coordonnées de notre page Contact.</p>',
+termsBody:'<h1>Conditions d'+q+'utilisation</h1><p class="note">Dernière mise à jour : 30 novembre 2026</p><p>En utilisant ce site, vous acceptez les présentes conditions. Si vous ne les acceptez pas, veuillez ne pas utiliser le site.</p><h3>Aperçus des produits</h3><p>Les démos de ce site sont des aperçus simplifiés de nos produits. Leurs résultats sont fournis à titre indicatif et ne représentent pas l'+q+'expérience complète. Les essais gratuits sont limités par navigateur.</p><h3>Contenu éducatif</h3><p>Stocklandyard et tout contenu sur l'+q+'investissement présenté sur ce site sont offerts à des fins éducatives seulement et ne constituent pas des conseils financiers, fiscaux ou juridiques. Les taux d'+q+'exemple sont illustratifs; les rendements réels varient et ne sont pas garantis.</p><h3>Votre responsabilité</h3><p>Vous êtes responsable du contenu de votre CV et de vos candidatures. HireReady est conçu pour ne jamais inventer d'+q+'expérience, et vous devriez relire chaque modification avant de l'+q+'utiliser.</p><h3>Propriété intellectuelle</h3><p>Le nom et le logo Atelier Alessora, HireReady, Stocklandyard et le contenu de ce site appartiennent à Atelier Alessora. Veuillez ne pas les copier ni les réutiliser sans autorisation.</p><h3>Aucune garantie</h3><p>Ce site est fourni « tel quel ». Dans la mesure permise par la loi, nous ne sommes pas responsables des pertes découlant de son utilisation.</p><h3>Droit applicable</h3><p>Les présentes conditions sont régies par les lois de la province de Québec et les lois fédérales du Canada qui s'+q+'y appliquent.</p>'};
+Object.assign(FR,{"ggLead": "Du bof au bon. Dites à Gigi comment vous vous sentez vraiment et elle décide du souper. Aucune réflexion requise.", "ggOpen": "Ouvrir l’appli", "ggTry": "Essayez Souper Gigi", "ggLockP": "L’appli complète Souper Gigi ajoute Demander à Gigi, Cuisiner avec ce qu’on a, les plans de préparation, les préférences alimentaires et le mode En voyage.", "ggSideH": "Dans l’appli complète", "ggSideL": "<li>On commande le souper : une cuisine, trois plats et des liens de livraison</li><li>Cuisiner avec ce qu’on a déjà dans le frigo</li><li>J’ai juste un petit creux, Manger santé à votre façon et Plans de préparation</li><li>Trancher : une seule décision quand deux personnes ne s’entendent pas</li><li>Demander à Gigi, et le mode En voyage pour les soirs à l’extérieur</li><li>Des préférences alimentaires respectées, en français et en anglais</li>", "ggNote": "Cet aperçu reproduit le parcours « On commande le souper » avec un petit menu intégré. L’appli utilise l’IA pour lire votre mélange d’humeurs.", "syLead": "Enquêtez avant d’investir. Un outil éducatif qui vous apprend à décider, au lieu de décider pour vous.", "tryLesson": "Essayer ci-dessous", "syTry": "Essayez Stocklandyard", "syHow": "Le parcours Apprendre est gratuit à explorer. Chaque cadre de départ de l’onglet Budget utilise un essai.", "syLockH": "Vous avez utilisé vos 3 cadres gratuits", "syLockP": "L’appli complète ajoute le marché en mots simples, une liste de suivi avec alertes, le bureau du détective et Demander, pour les questions même les plus simples.", "syOpenFull": "Ouvrir Stocklandyard", "sySideH": "Six onglets, une habitude", "sySideL": "<li><b>Apprendre :</b> un parcours en six étapes avec points de contrôle</li><li><b>Budget :</b> à quoi pourrait ressembler un cadre de départ pour votre montant</li><li><b>Aujourd’hui :</b> le marché en mots simples, à partir des manchettes</li><li><b>Suivre :</b> une liste de suivi qui vous alerte quand un titre bouge</li><li><b>Assister :</b> le bureau du détective pour étudier une entreprise</li><li><b>Demander :</b> aucune question trop simple</li>", "syDisc": "À des fins éducatives seulement, pas un conseil financier. Les titres d’exemple sont des pistes à étudier, pas des recommandations. Toutes les décisions de placement vous appartiennent.", "mqL": "Fondé par un vétéran de l’AQ AAA qui a contribué à", "ebStudio": "Le studio", "inH": "Petit studio. <em>Travail soigné.</em> Des outils qui respectent les gens qui les utilisent.", "st1": "fondée à Montréal (Québec)", "st2": "produits sous un même toit", "st3": "langues, français et anglais dès le premier jour", "st4": "compte requis pour essayer nos produits ici", "ebProd": "Produits", "ebPrinc": "Principes", "ebFeat": "Produit vedette", "qt": "Chaque outil que nous créons part d’une question : de quoi cette personne a-t-elle besoin pour aborder sa prochaine étape avec confiance?", "qtC": "L’approche Atelier Alessora", "ebProc": "Démarche", "pcH": "D’un moment incertain à un outil digne de confiance.", "p1h": "Trouver le moment", "p1": "Nous partons d’un vrai moment stressant : la recherche d’emploi sans réponse, la première question sur l’investissement.", "p2h": "Bâtir la version honnête", "p2": "Le plus petit outil qui aide vraiment, sans fausses promesses ni pièges.", "p3h": "Tester selon les plus hautes normes", "p3": "Plans de test, tests de régression et vérifications sur appareils réels avant que quoi que ce soit ne vous parvienne.", "p4h": "Lancer en deux langues", "p4": "En français et en anglais dès le premier jour, puis amélioré grâce à ce que les gens nous disent.", "ebFaq": "Questions", "faqH": "Questions fréquentes", "q1": "Les démos sont-elles vraiment gratuites?", "q1a": "Oui. Chaque produit offre des essais gratuits directement sur ce site, sans compte ni carte. HireReady est illimité et Stocklandyard en offre trois.", "q2": "Mon CV est-il téléversé quelque part?", "q2a": "Pas sur ce site. La démo de HireReady lit votre fichier dans votre propre navigateur. L’extension conserve votre CV localement dans Chrome et n’envoie que le texte que vous choisissez, quand vous lui demandez d’optimiser.", "q3": "Stocklandyard est-il un conseil financier?", "q3a": "Non. Stocklandyard est un outil éducatif. Il vous apprend à réfléchir à l’investissement et quoi étudier; chaque décision vous appartient.", "q4": "Travaillez-vous avec les centres de carrière et les écoles?", "q4a": "Oui. HireReady offre un forfait étudiant, et nous sommes heureux d’échanger avec les centres de carrière et les associations étudiantes. Joignez-nous par la page Contact.", "q5": "Tout est-il offert en français?", "q5a": "Oui. Le site et nos produits sont conçus en français et en anglais dès le départ.", "sayP": "a-teu-lié · a-lé-so-RA", "aSay": "Prononciation : <b>a-teu-lié a-lé-so-RA</b>, à la française, avec un léger accent sur la dernière syllabe."});
+Object.assign(FR,{"hrLead": "Votre CV, optimisé pour l’offre devant vous en environ une minute, sans inventer un seul fait. Et une vérification anti-arnaque avant de postuler.", "addFree": "Ajouter à Chrome, c’est gratuit", "scJump": "Une offre d’emploi suspecte? Vérifiez-la &rarr;", "hwEb": "Pourquoi les chercheurs d’emploi l’installent", "hwH": "La recherche d’emploi est assez difficile. Vos outils ne devraient pas l’être.", "pn1q": "« J’envoie le même CV partout et personne ne me répond. »", "pn1h": "Optimisé pour chaque offre", "pn1": "HireReady lit l’offre que vous consultez et optimise votre CV en environ une minute, en n’utilisant que ce qui est déjà vrai à votre sujet.", "pn2q": "« Cette offre est-elle seulement réelle? »", "pn2h": "Vraie ou arnaque? avant de postuler", "pn2": "Il repère dans l’annonce les signaux d’alerte dont dépendent les fraudeurs, avant que vous partagiez votre nom, votre adresse ou vos coordonnées bancaires.", "pn3q": "« Je crois qu’un robot m’a rejeté. »", "pn3h": "Bilan ATS", "pn3": "Une analyse du format, une vérification des critères éliminatoires et de la fraîcheur de l’offre repèrent les problèmes qui font écarter de bons candidats.", "hhEb": "Comment ça marche", "hhH": "De l’offre d’emploi au CV optimisé, en quelques minutes.", "hh1h": "Ouvrez une offre", "hh1": "Sur LinkedIn ou la plupart des sites d’emploi. HireReady récupère l’annonce pour vous, sans copier-coller.", "hh2h": "Choisissez votre style", "hh2": "Standard, STAR, Google XYZ ou Garder ma voix si vous aimez déjà votre façon d’écrire.", "hh3h": "Optimisez et relisez", "hh3": "Obtenez un CV aligné sur l’offre, vérifiez chaque modification et téléchargez-le.", "hh4h": "Postulez en confiance", "hh4": "Lancez d’abord Vraie ou arnaque?, puis envoyez un CV qui parle le langage de l’offre.", "baEb": "Truth-Lock en action", "baH": "Les mêmes faits. Des mots plus percutants.", "baP": "D’autres outils d’IA inventent volontiers des chiffres et des compétences que vous n’avez pas. HireReady reformule ce qui est vrai pour que ça porte, et n’ajoute jamais ce qui ne l’est pas.", "baB": "Avant", "baBt": "Faisais des tests pour les versions hebdo, écrivais des bogues dans Jira, travaillais avec les devs.", "baA": "Après", "baAt": "Exécution de tests de régression pour les versions hebdomadaires, signalement de bogues reproductibles dans Jira et collaboration avec les développeurs pour leur triage.", "baN": "Exemple illustratif. Aucun chiffre inventé, aucune compétence inventée.", "scH": "Vraie ou arnaque? Vérifiez une offre", "scFree": "Gratuit, illimité", "scIntro": "Collez une offre d’emploi, un courriel ou un message de recruteur. Nous cherchons les signaux d’alerte dont dépendent les fraudeurs.", "scBad": "Essayer une annonce suspecte", "scGood": "Essayer une vraie annonce", "scRun": "Vérifier cette offre", "hcH": "Votre prochaine candidature mérite mieux qu’un CV générique.", "hcP": "Gratuit pour commencer. Forfaits payants à partir de 3,99 $ CA, et un forfait étudiant. Votre CV reste dans votre navigateur."});
+Object.assign(FR,{"aNameH2": "Notre nom, notre mission", "aGoal2": "C’est aussi notre mission. À long terme, nous voulons des logiciels qui rapprochent les gens au lieu de les opposer, à commencer par l’embauche : des outils qui aident les candidats et les entreprises à mieux se comprendre. HireReady en est la première étape."});
+const EN={};$$('[data-t]').forEach(e=>{if(!(e.dataset.t in EN))EN[e.dataset.t]=e.innerHTML});
+let lang=store.get('aa-lang')||((navigator.language||'').toLowerCase().startsWith('fr')?'fr':'en');
+const T=(en,fr)=>lang==='fr'?fr:en;
+const L=a=>a[lang==='fr'?1:0];
+const money=n=>lang==='fr'?Math.round(n).toLocaleString('fr-CA')+' $':'$'+Math.round(n).toLocaleString('en-CA');
+
+/* ---------- mockups ---------- */
+const mock={
+ hr:()=>`<div class="mk-br" aria-hidden="true"><div class="mk-top"><i></i><i></i><i></i><span>linkedin.com/jobs/view/qa-engineer</span></div><div class="mk-body"><div class="mk-job"><b>${T('QA Engineer','Ingénieur·e AQ')}</b><small>Northlight Games · Montréal</small><div class="sk" style="width:92%"></div><div class="sk" style="width:80%"></div><div class="sk" style="width:88%"></div><div class="sk" style="width:60%"></div><div class="sk" style="width:84%;margin-top:14px"></div><div class="sk" style="width:72%"></div><div class="sk" style="width:90%"></div><div class="sk" style="width:50%"></div></div>
+  <div class="mk-pan"><div class="mk-h">HireReady<em>${T('Job grabbed','Offre récupérée')}</em></div><div class="mk-sc"><div class="mk-ring"><span>78%</span></div><div><b>${T('Match score','Score de compatibilité')}</b><br><span style="color:var(--soft)">${T('Good foundation','Bonne base')}</span></div></div>
+  <div class="mk-chips"><span class="ok">Python</span><span class="ok">Selenium</span><span class="ok">SQL</span><span>Cypress</span><span>${T('API testing','Tests d'+q+'API')}</span></div>
+  <div class="mk-tabs"><span class="on">Standard</span><span>STAR</span><span>Google XYZ</span><span>${T('Keep my voice','Garder ma voix')}</span></div><span class="mk-btn">${T('Optimize resume','Optimiser le CV')}</span><div class="mk-ok">✓ ${T('Real or scam: looks legitimate','Vraie ou arnaque : semble légitime')}</div></div></div></div>`,
+ sy:(big)=>`<div class="phone ph-sy${big?' big':''}" aria-hidden="true"><div class="ph-bar"><span>9:41</span><span>Stocklandyard</span></div><div class="sy-mono" style="font-size:9px">Stocklandyard</div><div class="ph-t">${T('Investigate before you invest.','Enquêtez avant d’investir.')}</div><div style="background:#fff;border:1px solid #dfe5dc;border-radius:10px;padding:8px;margin:8px 0"><div class="sy-mono" style="font-size:8px;display:flex;justify-content:space-between"><span>${T('Your learning pipeline','Votre parcours')}</span><span style="color:#5b6e62">2/6</span></div>${syPipe(2,2,true)}</div><div style="background:#fff;border:1px solid #dfe5dc;border-radius:10px;padding:8px;margin-bottom:12px"><div class="sy-mono" style="font-size:8px;color:#c4902c">${T('Step','Étape')} 03</div><b style="font-weight:800">${L(STEPS[2].t)}</b><div style="color:#5b6e62">${L(STEPS[2].s)}</div><span style="display:inline-block;margin-top:6px;background:#0b6b45;color:#fff;border-radius:6px;padding:3px 8px;font-weight:600">${T('Mark step done','Étape terminée')}</span></div></div>`};
+
+/* ---------- products ---------- */
+const P=[
+ {id:'hireready',name:'HireReady',c:'var(--hr)',tries:Infinity,mock:'hr',status:['Live on Chrome','Offert sur Chrome'],line:['Optimize your resume for every job, without inventing a single fact.','Optimisez votre CV pour chaque emploi, sans inventer un seul fait.'],
+  bullets:[['Matches your resume to a posting in about a minute','ATS health check and a "Real or scam?" job check','Truth-Lock: never invents experience'],['Aligne votre CV sur une offre en environ une minute','Bilan ATS et vérification « Vraie ou arnaque? »','Truth-Lock : n'+q+'invente jamais d'+q+'expérience']]},
+ {id:'stocklandyard',name:'Stocklandyard',c:'var(--sy)',tries:3,mock:'sy',status:['Educational tool','Outil éducatif'],line:['Investigate before you invest. It teaches you to decide; it never decides for you.','Enquêtez avant d’investir. L’outil vous apprend à décider; il ne décide jamais pour vous.'],
+  bullets:[['A six-step learning pipeline with checkpoints','A starter framework builder for your budget','The market in plain English, plus a watchlist'],['Un parcours d’apprentissage en six étapes avec points de contrôle','Un générateur de cadre de départ pour votre budget','Le marché en mots simples, et une liste de suivi']]}];
+const renderLists=()=>{
+ $('#tiles').innerHTML=P.map(p=>`<a class="tile" href="#${p.id}" style="--c:${p.c}"><div class="stage">${mock[p.mock](false)}<span class="slide" aria-hidden="true">${T('Try it free','Essayer gratuitement')} &rarr;</span></div><div class="body"><span class="pill" style="align-self:flex-start">${L(p.status)}</span><h3 style="margin:4px 0 0">${p.name}</h3><p>${L(p.line)}</p><span class="go">${T('Try it free','Essayer gratuitement')} <span>&rarr;</span></span></div></a>`).join('');
+ $('#prows').innerHTML=P.map((p,i)=>`<div class="prow" style="--c:${p.c}"><div class="stage" style="order:${i%2}">${mock[p.mock](true)}</div><div><span class="pill">${L(p.status)}</span><h2 style="margin:14px 0 10px">${p.name}</h2><p class="lead">${L(p.line)}</p><ul class="ticks">${L(p.bullets).map(b=>`<li>${b}</li>`).join('')}</ul><a class="btn" href="#${p.id}">${p.tries===Infinity?T('Try it free','Essayer gratuitement'):T(`Try it free (${p.tries} tries)`,`Essayer gratuitement (${p.tries} essais)`)}</a></div></div>`).join('');
+ $$('[data-mock]').forEach(e=>e.innerHTML=mock[e.dataset.mock](true))};
+
+/* ---------- free tries ---------- */
+const mem={};
+const getT=p=>{if(p.tries===Infinity)return Infinity;const v=store.get('aa4-'+p.id);return v===null?(p.id in mem?mem[p.id]:p.tries):+v};
+const setT=(p,n)=>{mem[p.id]=n;store.set('aa4-'+p.id,n)};
+const paint=()=>P.forEach(p=>{const n=getT(p);$$(`[data-tries="${p.id}"]`).forEach(e=>e.textContent=n>0?T(`${n} free ${n===1?'try':'tries'} left`,`${n} essai${n>1?'s':''} gratuit${n>1?'s':''} restant${n>1?'s':''}`):T('No free tries left','Aucun essai gratuit restant'))});
+const demoOf={hireready:'#hrDemo','souper-gigi':'#ggDemo',stocklandyard:'#syDemo'};
+const useTry=id=>{const p=P.find(x=>x.id===id),d=$(demoOf[id]),n=getT(p);if(n===Infinity)return true;if(n<=0){d.classList.add('done');return false}setT(p,n-1);paint();return true};
+P.forEach(p=>{if(getT(p)<=0)$(demoOf[p.id]).classList.add('done')});
+
+/* ---------- routing ---------- */
+const views=$$('[data-view]');
+const route=()=>{const h=location.hash.slice(1);
+ if(h==='studio'){history.replaceState(null,'','#home');document.getElementById('studio').scrollIntoView({behavior:'smooth'});return}
+ if(['hrDemo','ggDemo','syDemo','scDemo'].includes(h)){const d=document.getElementById(h);if(d&&d.closest('[data-view]').classList.contains('on')){d.scrollIntoView({behavior:'smooth',block:'start'});return}}
+ const v=views.some(x=>x.dataset.view===h)?h:'home';
+ views.forEach(x=>x.classList.toggle('on',x.dataset.view===v));
+ $$('nav a').forEach(a=>{const t=a.getAttribute('href').slice(1);(t===v||(t==='products'&&P.some(p=>p.id===v)))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ const p=P.find(x=>x.id===v);document.title=p?p.name+' | Atelier Alessora':'Atelier Alessora';window.scrollTo(0,0)};
+addEventListener('hashchange',route);
+
+/* ---------- HireReady ---------- */
+const SAMPLE={
+ res:['Alex Martin\nalex.martin@email.com | 514-555-0142 | Montreal, QC\n\nSUMMARY\nQuality assurance analyst with four years of experience testing web and mobile products for a game studio. Known for clear bug reports, steady release testing and calm collaboration with developers and producers.\n\nEXPERIENCE\nQA Analyst, Northlight Games (2021 - 2025)\n- Wrote and maintained test cases in Jira and TestRail for web and mobile releases\n- Ran regression and smoke testing for weekly releases\n- Built test automation scripts in Python and Selenium for regression testing\n- Wrote SQL queries to validate game data\n- Worked with developers in an Agile team to reproduce and triage bugs\n- Documented test results and release sign-offs for producers and leads\n- Mentored two junior testers on test case writing and bug reporting\n\nEDUCATION\nDEC in Computer Science, Dawson College (2020)\n\nSKILLS\nJira, TestRail, Python, Selenium, SQL, Agile, communication, documentation',
+      'Alex Martin\nalex.martin@courriel.com | 514-555-0142 | Montréal (QC)\n\nPROFIL\nAnalyste en assurance qualité cumulant quatre ans d'+q+'expérience en tests de produits Web et mobiles pour un studio de jeux vidéo. Reconnu pour des rapports de bogues clairs, des tests de version rigoureux et une collaboration posée avec les développeurs et les producteurs.\n\nEXPÉRIENCE\nAnalyste AQ, Jeux Northlight (2021 - 2025)\n- Rédaction et maintenance de cas de test dans Jira et TestRail pour le Web et le mobile\n- Tests de régression et tests de fumée pour les versions hebdomadaires\n- Création de scripts d'+q+'automatisation des tests en Python et Selenium\n- Requêtes SQL pour valider les données de jeu\n- Collaboration avec les développeurs dans une équipe Agile pour reproduire et trier les bogues\n- Documentation des résultats de tests et des approbations de version pour les producteurs\n- Encadrement de deux testeurs juniors sur la rédaction de cas de test et le signalement de bogues\n\nFORMATION\nDEC en informatique, Cégep Dawson (2020)\n\nCOMPÉTENCES\nJira, TestRail, Python, Selenium, SQL, Agile, communication, documentation'],
+ job:['QA Engineer, Product Team. We'+q+'re looking for a QA Engineer with 3+ years of experience. You will design test plans, write test cases and run regression testing across web and mobile. Experience with test automation (Selenium or Cypress) and Python is required. Familiarity with Jira, API testing, SQL and CI/CD pipelines is a plus. A bachelor'+q+'s degree in computer science or equivalent experience. You'+q+'ll work in an Agile team and partner with developers to triage bugs. Strong communication skills. Bilingual French and English is an asset.',
+      'Ingénieur·e AQ, équipe produit. Nous recherchons un·e ingénieur·e AQ ayant 3 ans d'+q+'expérience ou plus. Vous concevrez des plans de test, rédigerez des cas de test et effectuerez des tests de régression sur le Web et le mobile. Une expérience en automatisation des tests (Selenium ou Cypress) et en Python est requise. Une connaissance de Jira, des tests d'+q+'API, de SQL et des pipelines CI/CD est un atout. Baccalauréat en informatique ou expérience équivalente. Vous travaillerez dans une équipe Agile avec les développeurs pour trier les bogues. Excellentes aptitudes en communication. Le bilinguisme français-anglais est un atout.']};
+let resText='',resName='',resSample=false,jobText='',jobMode='link',lastHr=null;
+const ready=()=>{$('#hrRun').disabled=!(resText.length>40&&jobText.length>40)};
+const setSt=(el,msg,err)=>{el.textContent=msg;el.classList.toggle('err',!!err)};
+const resLoaded=(txt,name,sample)=>{resText=txt.trim();resName=name;resSample=!!sample;setSt($('#hrResSt'),resText.length>40?T('Loaded: ','Chargé : ')+name:T('We couldn'+q+'t read text from that file. Try a .docx or text file, or the sample.','Impossible de lire le texte de ce fichier. Essayez un .docx, un fichier texte ou l'+q+'exemple.'),resText.length<=40);ready()};
+const readFile=async f=>{const n=f.name.toLowerCase();setSt($('#hrResSt'),T('Reading your resume…','Lecture de votre CV…'));
+ try{
+  if(n.endsWith('.pdf')){if(!window.pdfjsLib)throw 0;pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let t='';for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i);const c=await pg.getTextContent();let y=null;c.items.forEach(it=>{const yy=it.transform[5];if(y!==null&&Math.abs(yy-y)>2)t+='\n';else if(y!==null)t+=' ';t+=it.str;y=yy});t+='\n'}resLoaded(t,f.name)}
+  else if(n.endsWith('.docx')){if(!window.mammoth)throw 0;const r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});resLoaded(r.value,f.name)}
+  else resLoaded(await f.text(),f.name)
+ }catch(e){resText='';ready();setSt($('#hrResSt'),T('We couldn'+q+'t read that file here. Try a .docx or text file, or the sample.','Impossible de lire ce fichier ici. Essayez un .docx, un fichier texte ou l'+q+'exemple.'),true)}};
+$('#hrFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)readFile(f)});
+$('label[for=hrFile]').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#hrFile').click()}});
+const drop=$('#drop');
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)readFile(f)});
+const loadSampleRes=()=>resLoaded(L(SAMPLE.res),T('sample resume (Alex Martin, QA Analyst)','CV exemple (Alex Martin, analyste AQ)'),true);
+$('#hrSampleRes').addEventListener('click',loadSampleRes);
+const setMode=m=>{jobMode=m;$$('#hrTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));$$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==m);
+ if(m==='sample'){jobText=L(SAMPLE.job);setSt($('#hrJobSt'),T('Job ready.','Offre prête.'))}else if(m==='text'){jobText=$('#hrJob').value.trim();setSt($('#hrJobSt'),jobText.length>40?T('Job ready.','Offre prête.'):'')}else{jobText='';setSt($('#hrJobSt'),'')}ready()};
+$('#hrTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+$('#hrJob').addEventListener('input',()=>{jobText=$('#hrJob').value.trim();setSt($('#hrJobSt'),jobText.length>40?T('Job ready.','Offre prête.'):'');ready()});
+$('#hrGet').addEventListener('click',async()=>{const u=$('#hrUrl').value.trim();if(!/^https?:\/\//i.test(u)){setSt($('#hrJobSt'),T('Paste a full job link that starts with https://','Collez un lien complet qui commence par https://'),true);return}
+ setSt($('#hrJobSt'),T('Getting the job…','Récupération de l'+q+'offre…'));
+ try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),9000);const r=await fetch('api/job?url='+encodeURIComponent(u),{signal:ctl.signal});if(!r.ok)throw 0;const d=await r.json();if(!d.text||d.text.length<80)throw 0;jobText=d.text.trim();setSt($('#hrJobSt'),T('Job ready: ','Offre prête : ')+(d.title||u));ready()}
+ catch(e){jobText='';ready();setSt($('#hrJobSt'),T('We couldn'+q+'t read that link here (the extension grabs it straight from the page). Paste the posting text instead, or use the sample job.','Impossible de lire ce lien ici (l'+q+'extension le récupère directement depuis la page). Collez plutôt le texte de l'+q+'offre ou utilisez l'+q+'offre exemple.'),true)}});
+const STOP=new Set(('a an and are as at be by for from has have in is it its of on or our that the their this to we will with you your they them who what when where how all any can may not more most other some such than then there these those into over under also both each was were been being do does did us team role work working including include using use per plus etc able strong experience required preferred years year new across ensure help within familiarity hiring partner design product join looking skills asset equivalent english french bilingual '+
+ 'le la les des un une et ou de du en pour avec sur dans par au aux vous nous votre vos notre nos est sont être avoir plus ainsi que qui ce cette ces son sa ses leur leurs comme entre très tout tous toute toutes ayant atout requise requis recherchons travaillerez équipe expérience connaissance excellentes aptitudes ans produit bilinguisme anglais français bilingue').split(' '));
+const PHR=['test automation','test plans','test cases','regression testing','api testing','ci/cd','project management','stakeholder management','data analysis','machine learning','user research','product management','customer service','social media','automatisation des tests','plans de test','cas de test','tests de régression','tests d'+q+'api','gestion de projet'];
+const norm=s=>s.toLowerCase().replace(/'/g,q);
+const keywords=job=>{const low=norm(job),found=new Map();PHR.forEach(t=>{if(low.includes(t))found.set(t,9)});
+ const words=job.match(/[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ+#./-]*[A-Za-zÀ-ÿ+#]/g)||[],freq={};
+ words.forEach((w,i)=>{const l=w.toLowerCase();if(l.length<3||STOP.has(l))return;const cap=/[A-Z]/.test(w.slice(1))||(/^[A-Z]/.test(w)&&i>0&&!/[.!?]$/.test(words[i-1]));freq[l]=(freq[l]||0)+(cap?2:1)});
+ Object.entries(freq).sort((a,b)=>b[1]-a[1]).forEach(([w,f])=>{if(found.size<16&&f>=2&&![...found.keys()].some(k=>k.includes(w)))found.set(w,f)});
+ return[...found.keys()]};
+const formatScan=r=>{const low=norm(r),words=(r.match(/\S+/g)||[]).length;
+ return[[/[\w.+-]+@[\w-]+\.[\w.]+/.test(r)&&/(\+?\d[\d\s().-]{8,})/.test(r),T('Contact info: email and phone found','Coordonnées : courriel et téléphone trouvés'),T('Add an email and phone number at the top','Ajoutez un courriel et un numéro de téléphone en haut')],
+  [/(experience|expérience|employment|emploi)/.test(low)&&/(education|formation|études)/.test(low),T('Clear sections: Experience and Education','Sections claires : Expérience et Formation'),T('Use standard headings like Experience, Education and Skills','Utilisez des titres standards comme Expérience, Formation et Compétences')],
+  [/(19|20)\d{2}/.test(r),T('Dates on your experience','Dates sur votre expérience'),T('Add start and end dates to each role','Ajoutez les dates de début et de fin à chaque poste')],
+  [words>=120&&words<=900,T(`Length looks right (${words} words)`,`Longueur appropriée (${words} mots)`),words<120?T(`Short for most roles (${words} words)`,`Court pour la plupart des postes (${words} mots)`):T(`Long; aim for 1 to 2 pages (${words} words)`,`Long; visez 1 à 2 pages (${words} mots)`)]]};
+const knockouts=(job,res)=>{const j=norm(job),r=norm(res),out=[];
+ const yr=j.match(/(\d+)\s*\+?\s*(?:years|ans)/);if(yr){const need=+yr[1];const spans=[...r.matchAll(/((?:19|20)\d{2})\s*[-–à]+\s*((?:19|20)\d{2}|present|présent|aujourd)/g)].map(m=>(/\d/.test(m[2])?+m[2]:new Date().getFullYear())-+m[1]);const have=spans.reduce((a,b)=>a+b,0);out.push([have>=need,T(`${need}+ years of experience asked`,`${need} ans d'+q+'expérience ou plus demandés`),have?T(`about ${have} years found on your resume`,`environ ${have} ans trouvés dans votre CV`):T('no dated experience found','aucune expérience datée trouvée')])}
+ if(/(bachelor|degree|baccalauréat|diplôme)/.test(j))out.push([/(bachelor|degree|baccalauréat|diplôme|b\.sc|bsc|dec|dep|bfa|master|maîtrise)/.test(r),T('Degree or equivalent asked','Diplôme ou équivalent demandé'),T('check that your education is listed','vérifiez que votre formation est indiquée')]);
+ if(/(bilingual|bilingue|bilinguisme|french|français)/.test(j))out.push([/(bilingual|bilingue|french|français)/.test(r),T('French or bilingualism mentioned','Français ou bilinguisme mentionné'),T('add your languages if you speak them','ajoutez vos langues si vous les parlez')]);
+ if(/(certification|certified|certifié)/.test(j))out.push([/(certif)/.test(r),T('A certification is mentioned','Une certification est mentionnée'),T('list relevant certifications if you have them','indiquez vos certifications pertinentes, le cas échéant')]);
+ return out};
+const showHr=()=>{if(!lastHr)return;const{sc,hit,miss,res,job}=lastHr;const fmt=formatScan(res),ko=knockouts(job,res);
+ const msg=sc>=75?T('Strong match. Your resume already speaks this posting'+q+'s language.','Excellente compatibilité. Votre CV parle déjà le langage de cette offre.'):sc>=50?T('Good foundation. A few honest additions could lift this further.','Bonne base. Quelques ajouts honnêtes pourraient l'+q+'améliorer.'):T('Room to grow. That'+q+'s normal for a first pass, and fixable.','Place à l'+q+'amélioration. C'+q+'est normal pour un premier jet, et ça se corrige.');
+ const C=2*Math.PI*50;
+ $('#hrOut').innerHTML=`<div class="score"><svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${sc}%"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="var(--hr)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-sc/100)).toFixed(1)}" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" style="font:700 26px Montserrat;fill:var(--ink)">${sc}${T('%',' %')}</text></svg><div><h3 style="margin:0 0 4px">${T('Match score','Score de compatibilité')}</h3><p style="margin:0">${msg}</p></div></div>
+ <h4>${T('Already on your resume','Déjà dans votre CV')}</h4><div class="chips ok">${hit.map(k=>`<span>${esc(k)}</span>`).join('')||`<span>${T('None yet','Aucun pour l'+q+'instant')}</span>`}</div>
+ <h4>${T('Worth adding, if it'+q+'s true for you','À ajouter, si c'+q+'est vrai pour vous')}</h4><div class="chips">${miss.map(k=>`<span>${esc(k)}</span>`).join('')||`<span>${T('Nothing missing','Rien ne manque')}</span>`}</div>
+ <h4>${T('Format scan','Analyse du format')}</h4><ul class="checks">${fmt.map(([ok,y,n])=>`<li class="${ok?'y':'n'}"><b>${ok?'✓':'!'}</b><span>${ok?y:n}</span></li>`).join('')}</ul>
+ ${ko.length?`<h4>${T('Knockout pre-check','Critères éliminatoires')}</h4><ul class="checks">${ko.map(([ok,a,b])=>`<li class="${ok?'y':'n'}"><b>${ok?'✓':'!'}</b><span>${a}${T(': ',' : ')}${b}</span></li>`).join('')}</ul>`:''}
+ <p class="note">${T('Preview only. The HireReady extension goes on to optimize your resume for this posting, keeping every fact true.','Aperçu seulement. L'+q+'extension HireReady optimise ensuite votre CV pour cette offre, en gardant chaque fait vrai.')} <a href="${STORE}">${T('Get the extension','Obtenir l'+q+'extension')}</a></p>`};
+$('#hrRun').addEventListener('click',()=>{if(!useTry('hireready'))return;
+ const keys=keywords(jobText),rl=norm(resText);const hit=keys.filter(k=>rl.includes(k)),miss=keys.filter(k=>!rl.includes(k));
+ lastHr={sc:keys.length?Math.round(hit.length/keys.length*100):0,hit,miss,res:resText,job:jobText};showHr();$('#hrOut').scrollIntoView({behavior:'smooth',block:'start'})});
+
+/* ---------- Real or scam? (preview of HireReady's check) ---------- */
+const SC_RULES=[
+ [/\b(training|equipment|starter[- ]kit|registration|processing|application|background[- ]check)\s+fees?\b|pay (a|the|an) (small )?fee|frais (de formation|d['’]inscription|de dossier)|payer des frais/i,3,['Asks you to pay to get hired','Vous demande de payer pour être embauché']],
+ [/\b(cheque|check)\b.{0,60}\b(deposit|equipment|vendor|purchase)|\b(deposit|cash)\b.{0,30}\b(cheque|check)\b|gift ?cards?|cartes?[- ]cadeaux|chèque.{0,40}(déposer|équipement)/i,3,['Cheque, gift-card or “buy your equipment” scheme','Stratagème de chèque, de cartes-cadeaux ou d’« achat d’équipement »']],
+ [/\b(bitcoin|crypto(currency)?|usdt|wire transfer|western union|moneygram)\b|virement télégraphique/i,2,['Mentions crypto or wire transfers','Mentionne la cryptomonnaie ou des virements']],
+ [/\b(telegram|whatsapp|signal app|wickr|google hangouts)\b|(interview|entrevue)\b.{0,40}\b(chat|text|texto|messag)/i,2,['Interview by chat app instead of a call or meeting','Entrevue par application de clavardage plutôt qu’un appel ou une rencontre']],
+ [/\b(social security|ssn|social insurance|\bsin\b|bank (account|details|information)|routing number|passport|driver'?s licen[cs]e)\b|numéro d['’]assurance sociale|\bNAS\b|coordonnées bancaires|passeport/i,3,['Asks for sensitive personal or banking info up front','Demande d’emblée des renseignements personnels ou bancaires sensibles']],
+ [/[\w.+-]+@(gmail|yahoo|hotmail|outlook|aol|proton(mail)?|icloud)\.[a-z.]+/i,1.5,['Recruiter uses a free personal email address','Le recruteur utilise une adresse courriel personnelle gratuite']],
+ [/(earn|make|gagne[rz]?)\s*\$?\s?\d{3,}[\d,]*\s*\$?\s*(\/|per|a|an|par)\s*(day|week|jour|semaine)/i,2,['Promises big, fast earnings','Promet des gains importants et rapides']],
+ [/no (prior )?experience (needed|required|necessary)|aucune expérience (requise|nécessaire)/i,1,['“No experience needed” paired with the rest of this post','« Aucune expérience requise », combiné au reste de l’annonce']],
+ [/\b(urgent(ly)?|immediate (start|hire)|hired? (you )?today|act now|limited (spots|positions)|apply now before)\b|embauche immédiate|places limitées/i,1,['Pressure to act fast','Pression pour agir vite']],
+ [/reshipp?ing|package (forwarding|handling|reshipper)|mystery shopper|réexpédition de colis|client mystère/i,2.5,['A job type often used in scams','Un type d’emploi souvent utilisé dans les arnaques']],
+ [/no interview|hired without (an )?interview|sans entrevue/i,2,['Hiring without any interview','Embauche sans aucune entrevue']]];
+const SC_GOOD=[[/\b(responsibilities|requirements|qualifications|what you['’]ll do|responsabilités|exigences|ce que vous ferez)\b/i,['Describes real duties and requirements','Décrit de vraies tâches et exigences']],[/\b(salary|salaire)\b.{0,30}\d|\$\s?\d{2,3},?\d{3}\s*(–|-|to|à)/i,['Gives a concrete salary range','Donne une fourchette salariale concrète']],[/\b(benefits|avantages sociaux|vacation|vacances|pension|régime de retraite)\b/i,['Mentions standard benefits','Mentionne des avantages habituels']]];
+const SC_SAMPLE={bad:['Remote Data Entry Assistant. Earn $500 per day from home! No experience needed. Immediate start, limited spots. Your interview will be held on Telegram with our hiring manager. Once hired, we will send you a cheque to deposit and purchase your equipment from our approved vendor. Send your full name, SIN and bank details to careers.globaltalent@gmail.com to get started.','Adjoint à la saisie de données en télétravail. Gagnez 500 $ par jour de la maison! Aucune expérience requise. Embauche immédiate, places limitées. Votre entrevue se fera sur Telegram avec notre responsable du recrutement. Une fois embauché, nous vous enverrons un chèque à déposer pour acheter votre équipement chez notre fournisseur. Envoyez votre nom complet, votre NAS et vos coordonnées bancaires à careers.globaltalent@gmail.com pour commencer.']};
+const scRun=()=>{const t=$('#scText').value.trim(),o=$('#scOut');if(t.length<40){o.innerHTML=`<p class="status err">${T('Paste a little more of the posting so there’s something to check.','Collez un peu plus de l’annonce pour qu’il y ait quelque chose à vérifier.')}</p>`;return}
+ let score=0;const hits=[];SC_RULES.forEach(([re,w,msg])=>{if(re.test(t)){score+=w;hits.push(L(msg))}});
+ const good=SC_GOOD.filter(([re])=>re.test(t)).map(g=>L(g[1]));
+ const lvl=score>=4?'bad':score>=1.5?'warn':'ok';
+ const V={bad:['!',T('High risk: this looks like a scam','Risque élevé : ceci ressemble à une arnaque'),T('Several classic scam signs. Don’t send personal or banking details, and don’t pay anything.','Plusieurs signes classiques d’arnaque. N’envoyez aucun renseignement personnel ou bancaire et ne payez rien.')],
+  warn:['?',T('Be careful','Prudence'),T('Some warning signs. Verify the company on its official website before sharing anything.','Quelques signaux d’alerte. Vérifiez l’entreprise sur son site officiel avant de partager quoi que ce soit.')],
+  ok:['✓',T('No common red flags found','Aucun signal d’alerte courant détecté'),T('Nothing here matches common scam patterns. Still confirm the job on the company’s own careers page.','Rien ici ne correspond aux schémas d’arnaque courants. Confirmez tout de même l’emploi sur la page carrières de l’entreprise.')]}[lvl];
+ o.innerHTML=`<div class="verdict v-${lvl}"><span class="ic" aria-hidden="true">${V[0]}</span><div><b>${V[1]}</b><span>${V[2]}</span></div></div>
+ ${hits.length?`<h4>${T('Red flags found','Signaux d’alerte détectés')}</h4><ul class="checks">${hits.map(h=>`<li class="n"><b>!</b><span>${h}</span></li>`).join('')}</ul>`:''}
+ ${good.length?`<h4>${T('Good signs','Bons signes')}</h4><ul class="checks">${good.map(h=>`<li class="y"><b>✓</b><span>${h}</span></li>`).join('')}</ul>`:''}
+ <p class="note">${T('Rule of thumb: a real employer never asks you to pay, buy equipment or share banking details before a signed offer. This preview checks common patterns; the extension runs the check right on the job page.','Règle d’or : un vrai employeur ne vous demande jamais de payer, d’acheter de l’équipement ou de fournir vos coordonnées bancaires avant une offre signée. Cet aperçu vérifie les schémas courants; l’extension fait la vérification directement sur la page de l’offre.')} <a href="${STORE}">${T('Get HireReady for Chrome','Obtenir HireReady pour Chrome')}</a></p>`};
+$('#scRun').addEventListener('click',scRun);
+$('#scBad').addEventListener('click',()=>{$('#scText').value=L(SC_SAMPLE.bad);scRun()});
+$('#scGood').addEventListener('click',()=>{$('#scText').value=L(SAMPLE.job);scRun()});
+/* ---------- Stocklandyard (replica of the Stocklandyard app) ---------- */
+const STEPS=[
+ {t:['Get your base ready','Préparez votre base'],s:['Before investing a single dollar','Avant d’investir un seul dollar'],
+  b:[['Investing money you might need next month is how beginners get hurt. First: pay off high-interest debt (credit cards charging 20%+ beat any realistic stock return), and set aside an emergency fund, commonly 3 to 6 months of expenses in a savings account.','Only money you won’t need for roughly 5+ years should go into the stock market. Markets drop sometimes. The main beginner superpower is being able to wait it out instead of selling in a panic.'],['Invester de l’argent dont vous pourriez avoir besoin le mois prochain, c’est comme ça que les débutants se font mal. D’abord : remboursez les dettes à intérêt élevé (une carte de crédit à 20 % et plus bat tout rendement boursier réaliste) et mettez de côté un fonds d’urgence, souvent 3 à 6 mois de dépenses dans un compte d’épargne.','Seul l’argent dont vous n’aurez pas besoin avant environ 5 ans devrait aller en bourse. Les marchés baissent parfois. Le super-pouvoir du débutant, c’est de pouvoir attendre au lieu de vendre en panique.']],
+  c:['I have an emergency fund and no high-interest debt eating my returns.','J’ai un fonds d’urgence et aucune dette à intérêt élevé qui gruge mes rendements.']},
+ {t:['Learn what a stock actually is','Comprenez ce qu’est vraiment une action'],s:['Ownership, not a lottery ticket','Une part d’entreprise, pas un billet de loterie'],
+  b:[['A share is a small slice of ownership in a real company. When the company grows its profits over time, the value of that slice tends to grow too. Some companies also pay part of their profits to shareholders as dividends.','Prices move every day because buyers and sellers keep changing their minds. Over a few days that is mostly noise. Over many years, prices tend to follow how the business actually performs.'],['Une action est une petite part de propriété dans une vraie entreprise. Quand l’entreprise fait croître ses profits avec le temps, la valeur de cette part tend à croître aussi. Certaines entreprises versent aussi une partie de leurs profits aux actionnaires sous forme de dividendes.','Les prix bougent chaque jour parce que les acheteurs et les vendeurs changent d’avis. Sur quelques jours, c’est surtout du bruit. Sur plusieurs années, les prix tendent à suivre la performance réelle de l’entreprise.']],
+  c:['I can explain what a share is to a friend in one sentence.','Je peux expliquer ce qu’est une action à un ami en une phrase.']},
+ {t:['Open the right account','Ouvrez le bon compte'],s:['Where your investments live','Là où vivent vos placements'],
+  ca:[['In Canada, most beginners start with a TFSA: growth and withdrawals are tax-free. An RRSP gives you a tax deduction now and is taxed when you withdraw in retirement. Saving for a first home? The FHSA gives you a deduction going in and tax-free withdrawals for a first home.'],['Au Canada, la plupart des débutants commencent par un CELI : la croissance et les retraits sont libres d’impôt. Un REER vous donne une déduction maintenant et est imposé au retrait, à la retraite. Vous épargnez pour une première maison? Le CELIAPP offre une déduction à l’entrée et des retraits libres d’impôt pour une première propriété.']],
+  us:[['In the US, a Roth IRA is a common start: you invest after-tax money and qualified withdrawals in retirement are tax-free. A 401(k) through your employer often comes with a matching contribution, which is worth taking. A regular brokerage account has no tax break but no contribution limit either.'],['Aux États-Unis, le Roth IRA est un point de départ courant : vous investissez de l’argent déjà imposé et les retraits admissibles à la retraite sont libres d’impôt. Un 401(k) offert par l’employeur comprend souvent une contribution de contrepartie, qui vaut la peine d’être prise. Un compte de courtage ordinaire n’offre aucun avantage fiscal, mais aucune limite non plus.']],
+  b:[['Check the current contribution limits and rules on the official government site before you open one. The account is the container; what you buy inside it is a separate decision.'],['Vérifiez les plafonds et les règles en vigueur sur le site officiel du gouvernement avant d’en ouvrir un. Le compte est le contenant; ce que vous achetez dedans est une décision distincte.']],
+  c:['I know which account type fits my goal.','Je sais quel type de compte convient à mon objectif.']},
+ {t:['Understand risk & diversification','Comprenez le risque et la diversification'],s:['Don’t put every egg in one basket','Ne mettez pas tous vos œufs dans le même panier'],
+  b:[['Any single company can stumble. Owning many companies at once, through an index fund or ETF, means one bad year for one business barely moves your total.','Risk and time are linked. Money you need soon belongs somewhere stable. Money you can leave alone for years can ride out the drops.'],['N’importe quelle entreprise peut trébucher. Détenir plusieurs entreprises à la fois, grâce à un fonds indiciel ou un FNB, fait qu’une mauvaise année pour une seule entreprise bouge à peine votre total.','Le risque et le temps sont liés. L’argent dont vous aurez besoin bientôt doit être à l’abri. L’argent que vous pouvez laisser travailler des années peut traverser les baisses.']],
+  c:['I understand why one broad fund is less risky than one stock.','Je comprends pourquoi un fonds diversifié est moins risqué qu’une seule action.']},
+ {t:['Start small, automate, repeat','Commencez petit, automatisez, répétez'],s:['Habits beat timing','Les habitudes battent le timing'],
+  b:[['Nobody reliably predicts the best day to buy. Dollar-cost averaging, investing a fixed amount on a fixed schedule, takes the guessing out: you buy more shares when prices are low and fewer when they are high.','Set up an automatic monthly contribution, even a small one, and let time do the heavy lifting. Consistency matters more than the starting amount.'],['Personne ne prédit de façon fiable le meilleur jour pour acheter. L’investissement périodique, soit un montant fixe à intervalle fixe, enlève les devinettes : vous achetez plus de parts quand les prix sont bas et moins quand ils sont hauts.','Mettez en place une cotisation mensuelle automatique, même petite, et laissez le temps faire le gros du travail. La régularité compte plus que le montant de départ.']],
+  c:['I’ve picked an amount and a schedule I can keep.','J’ai choisi un montant et un calendrier que je peux tenir.']},
+ {t:['Learn to read a company','Apprenez à lire une entreprise'],s:['Investigate before you invest','Enquêtez avant d’investir'],
+  b:[['Before buying any individual stock, look at the basics: is revenue growing, is the company profitable, and how much debt does it carry? Its annual report and investor page are the primary sources.','The P/E ratio, share price divided by earnings per share, is a rough gauge of how expensive a stock is compared with its profits. A high number isn’t automatically bad, but it means expectations are high.'],['Avant d’acheter une action individuelle, regardez les bases : les revenus augmentent-ils, l’entreprise est-elle rentable et combien doit-elle? Son rapport annuel et sa page pour les investisseurs sont les sources premières.','Le ratio cours-bénéfice, soit le prix de l’action divisé par le bénéfice par action, donne une idée de la cherté d’une action par rapport à ses profits. Un chiffre élevé n’est pas forcément mauvais, mais il signifie des attentes élevées.']],
+  c:['I can find a company’s revenue, profit and debt on my own.','Je peux trouver seul les revenus, les profits et la dette d’une entreprise.']}];
+const GLOSS=[['Stock / Share',['A unit of ownership in a company.','Une part de propriété dans une entreprise.']],['ETF',['A fund holding many stocks, traded like a single stock.','Un fonds qui détient plusieurs actions et se négocie comme une seule.']],['Index fund',['A fund that copies a market list, like the S&P 500.','Un fonds qui reproduit un indice, comme le S&P 500.']],['Dividend',['Cash a company pays shareholders from profits.','Argent versé aux actionnaires à même les profits.']],['P/E ratio',['Share price ÷ earnings per share. A rough "expensiveness" gauge.','Prix ÷ bénéfice par action. Une mesure approximative de cherté.']],['Dollar-cost averaging',['Investing a fixed amount on a fixed schedule.','Investir un montant fixe à intervalle fixe.']],['Bull / Bear market',['Rising market / falling market (20%+ drop).','Marché haussier / baissier (baisse de 20 % et plus).']],['TFSA / RRSP',['Canadian tax-sheltered accounts. US: Roth IRA / 401(k).','Comptes canadiens à l’abri de l’impôt (CELI / REER). É.-U. : Roth IRA / 401(k).']]];
+let sy={tab:'learn',cur:0,done:[],ctry:'ca',start:'',mon:'',hor:'5',feel:'c',busy:false,res:null};
+try{sy.done=JSON.parse(store.get('aa3-sy-done')||'[]')}catch(e){}
+const syPipe=(cur,nDone,mini)=>{const W=420,H=mini?90:150,pts=[0,1,2,3,4,5].map(i=>[28+i*(W-56)/5,H-22-(i*(H-44)/5)+(i%2?0:-4)]);
+ const area=`M${pts[0][0]},${H} L`+pts.map(p=>p.join(',')).join(' L')+` L${pts[5][0]},${H} Z`;
+ return`<svg class="sy-pipe" viewBox="0 0 ${W} ${H}" role="img" aria-label="${T('Learning pipeline','Parcours d’apprentissage')}"><path d="${area}" fill="#e8f0e9"/><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#0b6b45" stroke-width="3"/>${pts.map((p,i)=>{const d=mini?i<nDone:sy.done.includes(i),c=i===cur;return`<g data-step="${i}"><circle cx="${p[0]}" cy="${p[1]}" r="${mini?10:12}" fill="${c?'#c4902c':d?'#0b6b45':'#fff'}" stroke="${c?'#c4902c':'#0b6b45'}" stroke-width="2.5"/><text x="${p[0]}" y="${p[1]+4}" text-anchor="middle" fill="${c||d?'#fff':'#0b6b45'}">${d&&!c?'✓':i+1}</text></g>`}).join('')}</svg>`};
+const syHead=()=>`<div class="sy-mono">Stocklandyard</div><h2>${T('Investigate before you invest.','Enquêtez avant d’investir.')}</h2><p class="sy-p">${T('An education app: it teaches you to decide, it doesn’t decide for you. Nothing here is financial advice.','Une appli éducative : elle vous apprend à décider, elle ne décide pas pour vous. Rien ici n’est un conseil financier.')}</p><div class="sy-pills" role="group">${[['ca','CA','Canada','Canada'],['us','US','United States','États-Unis']].map(c=>`<button type="button" data-ctry="${c[0]}" aria-pressed="${sy.ctry===c[0]}">${c[1]} ${T(c[2],c[3])}</button>`).join('')}</div>`;
+const pct=(a,b)=>`${a}–${b}${T('%',' %')}`;
+const syBudget=()=>{const ca=sy.ctry==='ca',cur=ca?'CAD':'USD',st=+sy.start||0,mo=+sy.mon||0,hor=sy.hor,feel=sy.feel;
+ const fmt=n=>lang==='fr'?Math.round(n).toLocaleString('fr-CA')+' $':'$'+Math.round(n).toLocaleString('en-CA');
+ const lvl=hor==='5'?feel:(feel==='f'?'c':'p');
+ const MIX={f:[[70,90],[10,20],[0,10]],c:[[40,60],[30,40],[10,20]],p:[[20,40],[40,50],[20,30]]}[lvl];
+ const feelN={p:T('Panicked','Paniqué'),c:T('Cautious','Prudent'),f:T('Fine, I’d wait','Serein, j’attendrais')}[feel];
+ const horN={'1':T('1–3 years','1 à 3 ans'),'3':T('3–5 years','3 à 5 ans'),'5':T('5+ years','5 ans et plus')}[hor];
+ let h=`<h4>${T('Pre-flight check','Vérification avant le départ')}</h4><p>${T('Before investing a single dollar, make sure these boxes are ticked:','Avant d’investir un seul dollar, assurez-vous de cocher ces cases :')}</p><ul>
+ <li><b>${T('Emergency fund first:','Fonds d’urgence d’abord :')}</b> ${T('3 to 6 months of living expenses in a high-interest savings account. Investing money you might need soon is a trap.','3 à 6 mois de dépenses dans un compte d’épargne à intérêt élevé. Investir de l’argent dont vous pourriez avoir besoin bientôt est un piège.')}</li>
+ <li><b>${T('High-interest debt:','Dettes à intérêt élevé :')}</b> ${T('paying down credit card debt (often 20%+ interest) is a guaranteed "return" no index fund can reliably beat.','rembourser une carte de crédit (souvent 20 % et plus) est un « rendement » garanti qu’aucun fonds indiciel ne bat de façon fiable.')}</li>
+ <li><b>${T('Account type matters:','Le type de compte compte :')}</b> ${ca?T('most Canadian beginners start with a TFSA, where growth and withdrawals are tax-free. Buying a first home? The FHSA adds a deduction going in.','la plupart des débutants canadiens commencent par un CELI, où la croissance et les retraits sont libres d’impôt. Une première maison? Le CELIAPP ajoute une déduction à l’entrée.'):T('many US beginners start with a Roth IRA, or a 401(k) if their employer matches contributions.','plusieurs débutants américains commencent par un Roth IRA, ou un 401(k) si l’employeur verse une contrepartie.')}</li></ul>`;
+ if(hor==='1'){h+=`<h4>${T(`Example structure (${feelN}, ${horN})`,`Structure d’exemple (${feelN}, ${horN})`)}</h4><p>${T('Money you may need within three years usually stays out of the stock market. Frameworks discussed for short horizons look like this:','L’argent dont vous pourriez avoir besoin d’ici trois ans reste habituellement hors de la bourse. Les cadres évoqués pour un horizon court ressemblent à ceci :')}</p><ul><li><b>${ca?T('High-interest savings or GICs (70–100%)','Épargne à intérêt élevé ou CPG (70 à 100 %)'):T('High-yield savings, CDs or Treasury bills (70–100%)','Épargne à rendement élevé, CD ou bons du Trésor (70 à 100 %)')}:</b> ${T('stable, and your amount is there when you need it.','stable, et votre montant est là quand vous en avez besoin.')}</li><li><b>${T('Short-term bond ETF (0–30%)','FNB d’obligations à court terme (0 à 30 %)')}:</b> ${T('a little more return, a little more movement.','un peu plus de rendement, un peu plus de mouvement.')}</li></ul>`}
+ else{h+=`<h4>${T(`Example starter structure (${feelN}, ${horN})`,`Structure de départ d’exemple (${feelN}, ${horN})`)}</h4><div class="alloc" aria-hidden="true"><i style="flex:${MIX[0][0]+MIX[0][1]};background:#0b6b45"></i><i style="flex:${MIX[1][0]+MIX[1][1]};background:#c4902c"></i><i style="flex:${MIX[2][0]+MIX[2][1]};background:#b9cbbf"></i></div><ul>
+  <li><b>${T('Broad-market index ETF','FNB indiciel de marché large')} (${pct(...MIX[0])}):</b> ${T('exposure to hundreds of companies at once, like owning a tiny slice of the whole economy.','une exposition à des centaines d’entreprises à la fois, comme une petite part de toute l’économie.')}</li>
+  <li><b>${T('Bond ETF','FNB d’obligations')} (${pct(...MIX[1])}):</b> ${T('loans to governments or companies that cushion the portfolio when stocks drop.','des prêts aux gouvernements ou aux entreprises qui amortissent les baisses boursières.')}</li>
+  <li><b>${T('Cash or savings ETF','Liquidités ou FNB d’épargne')} (${pct(...MIX[2])}):</b> ${T('a stability layer that earns modest interest.','une couche de stabilité qui rapporte un intérêt modeste.')}</li></ul>`}
+ h+=`<h4>${T('Example tickers to research (not recommendations)','Exemples de titres à étudier (pas des recommandations)')}</h4><ul>${(ca?[[T('Broad-market ETF examples','FNB de marché large'),'XEQT, VEQT, XBAL'],[T('Bond ETF examples','FNB d’obligations'),'ZAG, VAB, XBB'],[T('High-interest savings ETF examples','FNB d’épargne à intérêt élevé'),'CASH, HSAV, PSA']]:[[T('Broad-market ETF examples','FNB de marché large'),'VTI, ITOT, VT'],[T('Bond ETF examples','FNB d’obligations'),'BND, AGG'],[T('Short-term Treasury ETF examples','FNB de bons du Trésor à court terme'),'SGOV, BIL']]).map(r=>`<li>${r[0]}: <b>${r[1]}</b></li>`).join('')}</ul>
+ <h4>${T('Two common beginner mistakes','Deux erreurs courantes des débutants')}</h4><ul><li><b>${T('Panic-selling during dips:','Vendre en panique pendant les baisses :')}</b> ${T('markets drop regularly, and selling locks in the loss. Time is your shield.','les marchés baissent régulièrement, et vendre fige la perte. Le temps est votre bouclier.')}</li>
+ <li>${st&&st<=5000?`<b>${T(`Over-complicating at ${fmt(st)}:`,`Trop compliquer avec ${fmt(st)} :`)}</b> ${T('eight different ETFs create confusion and fees. One or two funds is enough to start.','huit FNB différents créent de la confusion et des frais. Un ou deux fonds suffisent pour commencer.')}`:`<b>${T('Chasing last year’s winners:','Courir après les gagnants de l’an dernier :')}</b> ${T('a fund that just soared isn’t guaranteed to repeat. Stick to the plan you chose calmly.','un fonds qui vient de bondir ne répétera pas forcément. Tenez-vous-en au plan choisi à tête reposée.')}`}</li></ul>
+ ${mo?`<p class="sy-note">${T(`At ${fmt(mo)} a month, you would add ${fmt(mo*12)} a year before any growth. Automating it is step 5 of Learn.`,`À ${fmt(mo)} par mois, vous ajouteriez ${fmt(mo*12)} par année avant toute croissance. L’automatiser, c’est l’étape 5 d’Apprendre.`)}</p>`:''}
+ <p class="sy-note">${T(`This is purely educational. Always verify current fund details, fees and account rules at ${ca?'Canada.ca':'Investor.gov'} or with a qualified advisor before investing.`,`Ceci est purement éducatif. Vérifiez toujours les détails des fonds, les frais et les règles des comptes sur ${ca?'Canada.ca':'Investor.gov'} ou auprès d’un conseiller qualifié avant d’investir.`)}</p>`;
+ return h};
+const TABS=[['learn','Learn','Apprendre'],['budget','Budget','Budget'],['today','Today','Auj.'],['watch','Watch','Suivre'],['assist','Assist','Assister'],['ask','Ask','Demander']];
+const FULL={today:[['Live · uses web search','En direct · recherche Web'],['The market today, in plain English','Le marché aujourd’hui, en mots simples'],['Fetches current headlines and index moves, then translates the jargon so you learn how to read market news over time.','Récupère les manchettes et les mouvements des indices, puis traduit le jargon pour vous apprendre à lire les nouvelles du marché.']],
+ watch:[['Watchlist','Liste de suivi'],['Your eyes on the market','Vos yeux sur le marché'],['Add tickers you want to track. Every time you open the app it checks live prices and alerts you if anything moved past your threshold.','Ajoutez les titres à suivre. Chaque fois que vous ouvrez l’appli, elle vérifie les prix en direct et vous alerte si un titre a dépassé votre seuil.']],
+ assist:[['The detective’s desk','Le bureau du détective'],['Investigate a company','Enquêtez sur une entreprise'],['Research a company step by step: what it does, how it makes money and what to check before you trust the hype.','Étudiez une entreprise pas à pas : ce qu’elle fait, comment elle gagne de l’argent et quoi vérifier avant de croire le battage.']],
+ ask:[['Ask','Demander'],['No question too basic','Aucune question trop simple'],['Ask anything about investing in your own words and get a plain-language answer, with sources to verify.','Posez n’importe quelle question sur l’investissement, dans vos mots, et obtenez une réponse simple avec des sources à vérifier.']]};
+const syRender=()=>{const a=$('#syApp');let h=`<div class="sy-col">${syHead()}`;
+ if(sy.tab==='learn'){const S=STEPS[sy.cur],body=S[sy.ctry]?L(S[sy.ctry]).concat(L(S.b)):L(S.b);
+  h+=`<div class="sy-card"><div class="sy-head"><span class="sy-mono">${T('Your learning pipeline','Votre parcours d’apprentissage')}</span><span>${sy.done.length}/6 ${T('done','faites')}</span></div>${syPipe(sy.cur,0,false)}</div>
+  <div class="sy-card"><div class="sy-mono sy-step">${T('Step','Étape')} 0${sy.cur+1}</div><h3>${L(S.t)}</h3><div class="sy-sub">${L(S.s)}</div>${body.map(p=>`<p>${p}</p>`).join('')}<div class="sy-check"><b>${T('CHECKPOINT','POINT DE CONTRÔLE')} ·</b> ${L(S.c)}</div><div class="sy-btns"><button class="sy-btn" type="button" data-sy="done">${sy.done.includes(sy.cur)?T('Done ✓','Terminée ✓'):T('Mark step done','Étape terminée')}</button><button class="sy-btn o" type="button" data-sy="ai">${T('AI: go deeper','IA : approfondir')}</button><button class="sy-btn g" type="button" data-sy="next">${sy.cur<5?T('Next','Suivante')+' &rarr;':T('Start over','Recommencer')}</button></div><p class="sy-note" id="syAiN" hidden>${T('AI deep dives run in the full app.','Les explications approfondies par IA sont dans l’appli complète.')}</p></div>
+  <div class="sy-card"><div class="sy-mono" style="margin-bottom:8px">${T('Mini glossary','Mini glossaire')}</div><dl class="sy-gl">${GLOSS.map(g=>`<dt>${g[0]}</dt><dd>${L(g[1])}</dd>`).join('')}</dl></div>`}
+ else if(sy.tab==='budget'){const cur=sy.ctry==='ca'?'CAD':'USD';
+  h+=`<div class="sy-card"><div class="sy-mono">${T('Starter framework builder','Générateur de cadre de départ')}</div><h3>${T('What could your budget do?','Que pourrait faire votre budget?')}</h3><p class="sy-p">${T('This teaches you the framework beginners use to think about a budget: categories, percentages and examples to research. It’s education, not a buy list.','Cet outil vous enseigne le cadre que les débutants utilisent pour réfléchir à un budget : catégories, pourcentages et exemples à étudier. C’est de l’éducation, pas une liste d’achats.')}</p>
+  <label class="sy-lab" for="syStart">${T('Starting amount','Montant de départ')} (${cur})</label><input class="sy-in" id="syStart" inputmode="numeric" placeholder="${T('e.g. 1000','ex. 1000')}" value="${esc(sy.start)}">
+  <label class="sy-lab" for="syMon">${T('Monthly contribution','Cotisation mensuelle')} (${cur})</label><input class="sy-in" id="syMon" inputmode="numeric" placeholder="${T('e.g. 100','ex. 100')}" value="${esc(sy.mon)}">
+  <span class="sy-lab">${T('Time horizon','Horizon de placement')}</span><div class="sy-chips" role="group">${[['1','1–3 years','1 à 3 ans'],['3','3–5 years','3 à 5 ans'],['5','5+ years','5 ans et plus']].map(o=>`<button type="button" data-hor="${o[0]}" aria-pressed="${sy.hor===o[0]}">${T(o[1],o[2])}</button>`).join('')}</div>
+  <span class="sy-lab">${T('If my money dropped 30% for a year, I’d feel…','Si mon argent baissait de 30 % pendant un an, je me sentirais…')}</span><div class="sy-chips" role="group">${[['p','Panicked','Paniqué'],['c','Cautious','Prudent'],['f','Fine, I’d wait','Serein, j’attendrais']].map(o=>`<button type="button" data-feel="${o[0]}" aria-pressed="${sy.feel===o[0]}">${T(o[1],o[2])}</button>`).join('')}</div>
+  <button class="sy-btn w" type="button" data-sy="build" ${sy.busy?'disabled':''}>${sy.busy?T('Building your framework…','Construction de votre cadre…'):T('Teach me a starter framework','Enseigne-moi un cadre de départ')}</button>${sy.busy?'<div class="sy-dots"><i></i><i></i><i></i></div>':''}
+  ${sy.res&&!sy.busy?`<div class="sy-out">${syBudget()}</div>`:''}</div>`}
+ else{const f=FULL[sy.tab];h+=`<div class="sy-card${sy.tab==='today'?' sy-dark':''}"><div class="sy-mono">${L(f[0])}</div><h3>${L(f[1])}</h3><p class="sy-p" style="margin-top:6px">${L(f[2])}</p><a class="sy-btn${sy.tab==='today'?'':' o'}" style="display:inline-flex;align-items:center;text-decoration:none;${sy.tab==='today'?'background:#c4902c;border-color:#c4902c;color:#12241a':''}" href="https://scintillating-narwhal-44b290.netlify.app/">${T('Open in the full app','Ouvrir dans l’appli complète')} &#8599;</a><p class="sy-note"${sy.tab==='today'?' style="color:#cfe1d6"':''}>${T('This tab uses live market data and AI, so it runs in the full app rather than in this preview.','Cet onglet utilise des données de marché en direct et l’IA : il fonctionne dans l’appli complète plutôt que dans cet aperçu.')}</p></div>`}
+ h+=`<p class="sy-fine">${T('Stocklandyard is an education tool, not a financial adviser. AI can make mistakes: verify facts and ratings at the source before acting. All investing decisions are yours.','Stocklandyard est un outil éducatif, pas un conseiller financier. L’IA peut se tromper : vérifiez les faits et les cotes à la source avant d’agir. Toutes les décisions de placement vous appartiennent.')}</p></div>
+ <nav class="sy-tabs" aria-label="Stocklandyard">${TABS.map(t=>`<button type="button" data-tab="${t[0]}" ${sy.tab===t[0]?'aria-current="page"':''}>${T(t[1],t[2])}</button>`).join('')}</nav>`;
+ a.innerHTML=h};
+$('#syApp').addEventListener('input',e=>{if(e.target.id==='syStart')sy.start=e.target.value.replace(/[^\d]/g,'');if(e.target.id==='syMon')sy.mon=e.target.value.replace(/[^\d]/g,'')});
+$('#syApp').addEventListener('click',e=>{const g=e.target.closest('[data-step]'),b=e.target.closest('button');
+ if(g){sy.cur=+g.dataset.step;syRender();return}if(!b)return;const d=b.dataset;
+ if(d.ctry){sy.ctry=d.ctry;syRender()}
+ else if(d.tab){sy.tab=d.tab;syRender();$('#syApp').scrollIntoView({behavior:'smooth',block:'nearest'})}
+ else if(d.hor){sy.hor=d.hor;syRender()}
+ else if(d.feel){sy.feel=d.feel;syRender()}
+ else if(d.sy==='done'){if(!sy.done.includes(sy.cur))sy.done.push(sy.cur);store.set('aa3-sy-done',JSON.stringify(sy.done));if(sy.cur<5)sy.cur++;syRender()}
+ else if(d.sy==='next'){sy.cur=(sy.cur+1)%6;syRender()}
+ else if(d.sy==='ai'){$('#syAiN').hidden=false}
+ else if(d.sy==='build'){if(!useTry('stocklandyard'))return;sy.busy=true;sy.res=null;syRender();setTimeout(()=>{sy.busy=false;sy.res=1;syRender()},matchMedia('(prefers-reduced-motion:reduce)').matches?200:1400)}});
+
+/* ---------- language ---------- */
+const applyLang=()=>{const D=lang==='fr'?FR:EN;document.documentElement.lang=lang;
+ $$('[data-t]').forEach(e=>{const k=e.dataset.t;e.innerHTML=(D[k]!==undefined?D[k]:EN[k])});
+ $('#lang').textContent=lang==='fr'?'EN':'FR';$('#lang').setAttribute('aria-label',lang==='fr'?'Switch to English':'Passer au français');
+ $('#scText').placeholder=T('Paste a job posting or recruiter message here','Collez ici une offre d’emploi ou un message de recruteur');if($('#scOut').innerHTML&&$('#scText').value)scRun();
+ $('#hrJob').placeholder=T('Paste the full job posting here','Collez ici le texte complet de l'+q+'offre');
+ renderLists();paint();showHr();syRender();
+ if(resSample)loadSampleRes();if(jobMode==='sample')setMode('sample')};
+$('#lang').addEventListener('click',()=>{lang=lang==='fr'?'en':'fr';store.set('aa-lang',lang);applyLang()});
+{let r=7,out='';const rnd=()=>(r=r*16807%2147483647)/2147483647;for(let i=0;i<110;i++)out+=`<circle cx="${(rnd()*100).toFixed(2)}%" cy="${(rnd()*100).toFixed(2)}%" r="${(rnd()*1.4+.4).toFixed(2)}" fill="#ECE7DC" opacity="${(rnd()*.55+.15).toFixed(2)}" style="animation-delay:-${(rnd()*4).toFixed(2)}s;animation-duration:${(rnd()*3+2.5).toFixed(2)}s"/>`;$('#sky').innerHTML=out}
+applyLang();route();
+/* polish: header, back-to-top, parallax, spotlight, count-up */
+const hdr=$('header'),topB=$('#top');
+addEventListener('scroll',()=>{const y=scrollY;hdr.classList.toggle('scrolled',y>10);topB.classList.toggle('show',y>900)},{passive:true});
+topB.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!calm){const hero=$('.hero'),sky=$('#sky');hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;sky.style.transform=`translate(${x*-18}px,${y*-12}px) scale(1.04)`});hero.addEventListener('pointerleave',()=>sky.style.transform='')}
+document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('.tile');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')});
+/* hover delights */
+const fine=matchMedia('(pointer:fine)').matches;
+setTimeout(()=>$('.lts')&&$('.lts').classList.add('ready'),3200);
+if(fine&&!calm){
+ const hero=$('.hero'),mk=$('.mark');
+ hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  const m=mk.getBoundingClientRect(),dx=(e.clientX-(m.left+m.width/2))/r.width,dy=(e.clientY-(m.top+m.height/2))/r.height;mk.style.transform=`perspective(700px) rotateY(${(dx*18).toFixed(2)}deg) rotateX(${(-dy*14).toFixed(2)}deg)`});
+ hero.addEventListener('pointerleave',()=>{mk.style.transform=''});
+}
+if('IntersectionObserver' in window&&!calm){const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,n=+el.dataset.count,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};el.textContent='0';requestAnimationFrame(f)}),{threshold:.6});$$('[data-count]').forEach(el=>co.observe(el))}
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+ const tag=()=>$$('main .band:not(.hero) .wrap > *:not(.reveal):not(.grid3):not(.cols3):not(.cgrid), .tile:not(.reveal), .cols3 > div:not(.reveal), .prow:not(.reveal)').forEach((el,i)=>{if(el.closest('.demo')||el.classList.contains('demo'))return;el.classList.add('reveal');el.style.transitionDelay=(el.parentElement.matches('.grid3,.cols3,.cgrid')?[...el.parentElement.children].indexOf(el)*110:0)+'ms';io.observe(el)});
+ tag();addEventListener('hashchange',()=>setTimeout(tag,50));$('#lang').addEventListener('click',()=>setTimeout(tag,50))}
+});
+</script>
+</body>
+</html>
