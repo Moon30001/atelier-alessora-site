@@ -495,8 +495,36 @@ footer a:hover{color:var(--gold)}
 @media (max-width:900px){.hero,.feature,.two-col,.prow,.phero,.pgrid{grid-template-columns:minmax(0,1fr)}.grid3,.cols3,.cgrid{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1/-1}.phero .stage{border-radius:20px}}
 @media (max-width:560px){.two,.dishes{grid-template-columns:minmax(0,1fr)}nav a{padding:8px 7px;font-size:14px}.brand span{display:none}.mk-body{grid-template-columns:minmax(0,1fr)}.mk-job{display:none}.fgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
+<script>try{if(sessionStorage.getItem('aa-intro'))document.documentElement.classList.add('no-intro');else{sessionStorage.setItem('aa-intro','1');document.documentElement.classList.add('intro-on')}}catch(e){}</script>
+<style>
+/* Premium intro: the A draws in gold, the name resolves, a curtain lifts. ~2.3s, once per visit, tap to skip. */
+#aa-intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(120% 70% at 50% 42%,#26395f,#1B2A47 55%,#0f182c);color:#ECE7DC;clip-path:inset(0 0 0 0);animation:aaOut .95s 2.25s cubic-bezier(.76,0,.24,1) forwards;cursor:pointer;font-family:Montserrat,system-ui,sans-serif}
+.no-intro #aa-intro{display:none}
+#aa-intro .in{text-align:center;display:grid;justify-items:center}
+#aa-intro svg{width:104px;height:auto;overflow:visible;filter:drop-shadow(0 0 22px rgba(201,161,90,.18))}
+#aa-intro .ol{fill:none;stroke:#C9A15A;stroke-width:6;stroke-dasharray:1;stroke-dashoffset:1;animation:aaDraw 1.1s .15s cubic-bezier(.65,0,.35,1) forwards}
+#aa-intro .fl{fill:#C9A15A;opacity:0;animation:aaFade .55s .95s ease forwards}
+#aa-intro .at{margin-top:26px;font-size:12px;font-weight:600;letter-spacing:.6em;padding-left:.6em;color:#C9A15A;opacity:0;animation:aaRise .7s 1.05s ease forwards}
+#aa-intro .al{margin-top:8px;font-size:clamp(34px,7vw,54px);font-weight:500;letter-spacing:.14em;padding-left:.14em;line-height:1;color:transparent;background:linear-gradient(105deg,#ECE7DC 0 38%,#d9b56e 45%,#f6dc9c 50%,#d9b56e 55%,#ECE7DC 62% 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;opacity:0;animation:aaRise .8s 1.2s ease forwards,aaSheen 1.3s 1.45s ease-in-out forwards}
+#aa-intro .ln{margin-top:22px;height:1px;width:0;background:linear-gradient(90deg,transparent,#C9A15A,transparent);animation:aaLine 1s 1.25s cubic-bezier(.65,0,.35,1) forwards}
+#aa-intro.skip{animation:aaOut .5s cubic-bezier(.76,0,.24,1) forwards}
+@keyframes aaDraw{to{stroke-dashoffset:0}}
+@keyframes aaFade{to{opacity:1}}
+@keyframes aaRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes aaSheen{to{background-position:0 0}}
+@keyframes aaLine{to{width:180px}}
+@keyframes aaOut{0%{clip-path:inset(0 0 0 0)}99%{clip-path:inset(0 0 100% 0)}100%{clip-path:inset(0 0 100% 0);visibility:hidden}}
+.intro-on .hero,.intro-on .hero *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){#aa-intro{animation:aaOut .01s .9s forwards}#aa-intro .ol,#aa-intro .fl,#aa-intro .at,#aa-intro .al,#aa-intro .ln{animation:none;opacity:1;stroke-dashoffset:0;width:180px}}
+</style>
 </head>
 <body>
+<div id="aa-intro" aria-hidden="true"><div class="in">
+<svg viewBox="0 0 600 560"><path class="fl" fill-rule="evenodd" d="M255,0 L345,0 L600,560 L470,560 C362,317 238,317 130,560 L0,560 Z M300,156.7 L375.3,322 Q300,232 224.7,322 Z"/><path class="ol" pathLength="1" d="M255,0 L345,0 L600,560 L470,560 C362,317 238,317 130,560 L0,560 Z M300,156.7 L375.3,322 Q300,232 224.7,322 Z"/></svg>
+<div class="at">ATELIER</div><div class="al">ALESSORA</div><div class="ln"></div>
+</div></div>
+<script>(function(){var o=document.getElementById('aa-intro');if(!o||document.documentElement.classList.contains('no-intro'))return;var done=false;function end(){if(done)return;done=true;document.documentElement.classList.remove('intro-on');setTimeout(function(){o.remove()},1000)}o.addEventListener('click',function(){o.classList.add('skip');end()});setTimeout(end,2300)})();</script>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
   <path id="aShape" d="M255,0 L345,0 L600,560 L470,560 C362,317 238,317 130,560 L0,560 Z M300,156.7 L375.3,322 Q300,232 224.7,322 Z" fill-rule="evenodd"/>
@@ -1180,7 +1208,7 @@ if(!calm){const hero=$('.hero'),sky=$('#sky');hero.addEventListener('pointermove
 document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('.tile');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')});
 /* hover delights */
 const fine=matchMedia('(pointer:fine)').matches;
-setTimeout(()=>$('.lts')&&$('.lts').classList.add('ready'),3200);
+setTimeout(()=>$('.lts')&&$('.lts').classList.add('ready'),document.documentElement.classList.contains('intro-on')?5600:3200);
 if(fine&&!calm){
  const hero=$('.hero'),mk=$('.mark');
  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
