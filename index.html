@@ -497,22 +497,22 @@ footer a:hover{color:var(--gold)}
 </style>
 <script>try{if(sessionStorage.getItem('aa-intro'))document.documentElement.classList.add('no-intro');else{sessionStorage.setItem('aa-intro','1');document.documentElement.classList.add('intro-on')}}catch(e){}</script>
 <style>
-/* Premium intro, ~3.2s, once per visit, tap to skip: hairline A draws -> gold rises into it -> the signature arch carves through -> name resolves with a sheen -> tagline -> soft exit. */
-#aa-intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(120% 75% at 50% 44%,#293d66 0%,#1B2A47 50%,#0c1427 100%);color:#ECE7DC;font-family:Montserrat,system-ui,sans-serif;cursor:pointer;animation:aaOut .9s 3.15s cubic-bezier(.7,0,.2,1) forwards}
+/* Premium intro, ~5.12s, once per visit, tap to skip: hairline A draws -> gold rises into it -> the signature arch carves through -> name resolves with a sheen -> tagline -> soft exit. */
+#aa-intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(120% 75% at 50% 44%,#293d66 0%,#1B2A47 50%,#0c1427 100%);color:#ECE7DC;font-family:Montserrat,system-ui,sans-serif;cursor:pointer;animation:aaOut 1.44s 5.04s cubic-bezier(.7,0,.2,1) forwards}
 .no-intro #aa-intro{display:none}
 #aa-intro::before{content:"";position:absolute;inset:-50%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");opacity:.07;pointer-events:none}
-#aa-intro .glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(201,161,90,.30),rgba(201,161,90,.08) 40%,transparent 68%);opacity:0;transform:scale(.6);animation:aaGlow 2.4s .9s ease-out forwards}
+#aa-intro .glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(201,161,90,.30),rgba(201,161,90,.08) 40%,transparent 68%);opacity:0;transform:scale(.6);animation:aaGlow 3.84s 1.44s ease-out forwards}
 #aa-intro .in{position:relative;text-align:center;display:grid;justify-items:center}
 #aa-intro .mk{width:clamp(110px,26vw,150px);height:auto;overflow:visible}
-#aa-intro .ol{fill:none;stroke:#C9A15A;stroke-width:5;stroke-dasharray:1;stroke-dashoffset:1;animation:aaDraw 1.15s .1s cubic-bezier(.65,0,.35,1) forwards,aaFadeOut .4s 1.35s forwards}
-#aa-intro .fl{fill:#C9A15A;clip-path:inset(100% 0 0 0);animation:aaRiseFill .8s .85s cubic-bezier(.65,0,.35,1) forwards}
-#aa-intro .sl{fill:none;stroke:#1B2A47;stroke-width:86;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:aaDraw 1s 1.45s cubic-bezier(.6,.1,.2,1) forwards}
+#aa-intro .ol{fill:none;stroke:#C9A15A;stroke-width:5;stroke-dasharray:1;stroke-dashoffset:1;animation:aaDraw 1.84s 0.16s cubic-bezier(.65,0,.35,1) forwards,aaFadeOut 0.64s 2.16s forwards}
+#aa-intro .fl{fill:#C9A15A;clip-path:inset(100% 0 0 0);animation:aaRiseFill 1.28s 1.36s cubic-bezier(.65,0,.35,1) forwards}
+#aa-intro .sl{fill:none;stroke:#1B2A47;stroke-width:86;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:aaDraw 1.6s 2.32s cubic-bezier(.6,.1,.2,1) forwards}
 #aa-intro .ar{fill:none;stroke:#C9A15A;stroke-width:56;stroke-linejoin:round}
-#aa-intro .at{margin-top:34px;font-size:13px;font-weight:600;letter-spacing:1.1em;padding-left:1.1em;color:#C9A15A;opacity:0;animation:aaTrack 1.2s 1.75s cubic-bezier(.2,.7,.2,1) forwards}
-#aa-intro .al{margin-top:12px;font-size:clamp(36px,8vw,60px);font-weight:500;letter-spacing:.14em;padding-left:.14em;line-height:1.05;color:transparent;background:linear-gradient(105deg,#ECE7DC 0 40%,#d9b56e 46%,#fbe6b0 50%,#d9b56e 54%,#ECE7DC 60% 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;clip-path:inset(0 100% 0 0);animation:aaWipe 1s 1.95s cubic-bezier(.65,0,.35,1) forwards,aaSheen 1.2s 2.55s ease-in-out forwards}
-#aa-intro .ln{margin-top:22px;height:1px;width:0;background:linear-gradient(90deg,transparent,#C9A15A,transparent);animation:aaLine 1s 2.25s cubic-bezier(.65,0,.35,1) forwards}
-#aa-intro .tg{margin-top:16px;font-family:"EB Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(18px,4.2vw,22px);color:#C9A15A;opacity:0;animation:aaUp .8s 2.45s ease forwards}
-#aa-intro.skip{animation:aaOut .45s cubic-bezier(.7,0,.2,1) forwards}
+#aa-intro .at{margin-top:34px;font-size:13px;font-weight:600;letter-spacing:1.1em;padding-left:1.1em;color:#C9A15A;opacity:0;animation:aaTrack 1.92s 2.8s cubic-bezier(.2,.7,.2,1) forwards}
+#aa-intro .al{margin-top:12px;font-size:clamp(36px,8vw,60px);font-weight:500;letter-spacing:.14em;padding-left:.14em;line-height:1.05;color:transparent;background:linear-gradient(105deg,#ECE7DC 0 40%,#d9b56e 46%,#fbe6b0 50%,#d9b56e 54%,#ECE7DC 60% 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;clip-path:inset(0 100% 0 0);animation:aaWipe 1.6s 3.12s cubic-bezier(.65,0,.35,1) forwards,aaSheen 1.92s 4.08s ease-in-out forwards}
+#aa-intro .ln{margin-top:22px;height:1px;width:0;background:linear-gradient(90deg,transparent,#C9A15A,transparent);animation:aaLine 1.6s 3.6s cubic-bezier(.65,0,.35,1) forwards}
+#aa-intro .tg{margin-top:16px;font-family:"EB Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(18px,4.2vw,22px);color:#C9A15A;opacity:0;animation:aaUp 1.28s 3.92s ease forwards}
+#aa-intro.skip{animation:aaOut 0.72s cubic-bezier(.7,0,.2,1) forwards}
 @keyframes aaDraw{to{stroke-dashoffset:0}}
 @keyframes aaFadeOut{to{opacity:0}}
 @keyframes aaRiseFill{to{clip-path:inset(0 0 0 0)}}
@@ -534,7 +534,7 @@ footer a:hover{color:var(--gold)}
 <path class="ol" pathLength="1" d="M255,0 L345,0 L600,560 L470,560 C362,317 238,317 130,560 L0,560 Z M300,156.7 L375.3,322 Q300,232 224.7,322 Z"/></svg>
 <div class="at">ATELIER</div><div class="al">ALESSORA</div><div class="ln"></div><div class="tg" data-intro-tag>From unknown to your own.</div>
 </div></div>
-<script>(function(){var o=document.getElementById('aa-intro');if(!o||document.documentElement.classList.contains('no-intro'))return;var fr=(function(){try{var l=localStorage.getItem('aa-lang');return l?l==='fr':(navigator.language||'').toLowerCase().indexOf('fr')===0}catch(e){return false}})();if(fr)o.querySelector('[data-intro-tag]').textContent='De l\u2019inconnu \u00e0 votre voie.';var done=false;function end(){if(done)return;done=true;document.documentElement.classList.remove('intro-on');setTimeout(function(){o.remove()},950)}o.addEventListener('click',function(){o.classList.add('skip');end()});setTimeout(end,3150)})();</script>
+<script>(function(){var o=document.getElementById('aa-intro');if(!o||document.documentElement.classList.contains('no-intro'))return;var fr=(function(){try{var l=localStorage.getItem('aa-lang');return l?l==='fr':(navigator.language||'').toLowerCase().indexOf('fr')===0}catch(e){return false}})();if(fr)o.querySelector('[data-intro-tag]').textContent='De l\u2019inconnu \u00e0 votre voie.';var done=false;function end(){if(done)return;done=true;document.documentElement.classList.remove('intro-on');setTimeout(function(){o.remove()},950)}o.addEventListener('click',function(){o.classList.add('skip');end()});setTimeout(end,5040)})();</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
@@ -1219,7 +1219,7 @@ if(!calm){const hero=$('.hero'),sky=$('#sky');hero.addEventListener('pointermove
 document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('.tile');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')});
 /* hover delights */
 const fine=matchMedia('(pointer:fine)').matches;
-setTimeout(()=>$('.lts')&&$('.lts').classList.add('ready'),document.documentElement.classList.contains('intro-on')?6500:3200);
+setTimeout(()=>$('.lts')&&$('.lts').classList.add('ready'),document.documentElement.classList.contains('intro-on')?8400:3200);
 if(fine&&!calm){
  const hero=$('.hero'),mk=$('.mark');
  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
