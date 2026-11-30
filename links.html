@@ -34,6 +34,7 @@ h1{margin:4px 0 0;font-size:34px;font-weight:500;letter-spacing:.06em;line-heigh
 .primary .ic{background:var(--navy);color:var(--gold)}
 .hr .ic{background:var(--hr);color:#fff}
 .sy .ic{background:var(--sy);color:#fff}
+.li .ic{background:#0a66c2;color:#fff;font-size:19px;letter-spacing:-.02em}
 .txt{flex:1;min-width:0}
 .ttl{display:block;font-weight:600;font-size:17px}
 .sub{display:block;font-size:14px;color:var(--soft)}
@@ -106,6 +107,11 @@ footer a{color:#c3cada}
  <span class="txt"><span class="ttl" data-t="s1">Try Stocklandyard</span><span class="sub" data-t="s2">Learn to understand investing. Free, no account.</span></span>
  <span class="arr" aria-hidden="true">&rarr;</span>
 </a>
+<a class="card li" href="https://www.linkedin.com/in/hire-mayank-babbar/">
+ <span class="ic" aria-hidden="true">in</span>
+ <span class="txt"><span class="ttl" data-t="l1">Connect on LinkedIn</span><span class="sub" data-t="l2">Mayank Babbar, Founder</span></span>
+ <span class="arr" aria-hidden="true">&rarr;</span>
+</a>
 </nav>
 
 <footer><span data-t="f">Atelier Alessora · Montréal, Québec</span> · <a href="https://alessora.com/#privacy" data-t="p">Privacy</a></footer>
@@ -115,7 +121,7 @@ footer a{color:#c3cada}
 var FORM_URL = '';
 (function(){
  if (FORM_URL) document.getElementById('syLink').href = FORM_URL;
- var FR={tag:'De l’inconnu à votre voie.',w1:'Visiter notre site',w2:'alessora.com',h1:'HireReady pour Chrome',h2:'Optimisez votre CV pour chaque emploi. Gratuit pour commencer.',s1:'Essayer Stocklandyard',s2:'Apprenez à comprendre l’investissement. Gratuit, sans compte.',f:'Atelier Alessora · Montréal (Québec)',p:'Confidentialité'};
+ var FR={tag:'De l’inconnu à votre voie.',w1:'Visiter notre site',w2:'alessora.com',h1:'HireReady pour Chrome',h2:'Optimisez votre CV pour chaque emploi. Gratuit pour commencer.',s1:'Essayer Stocklandyard',s2:'Apprenez à comprendre l’investissement. Gratuit, sans compte.',l1:'Me joindre sur LinkedIn',l2:'Mayank Babbar, fondateur',f:'Atelier Alessora · Montréal (Québec)',p:'Confidentialité'};
  var EN={},els=document.querySelectorAll('[data-t]');
  els.forEach(function(e){EN[e.dataset.t]=e.textContent});
  var lang;try{lang=localStorage.getItem('aa-lang')}catch(e){}
